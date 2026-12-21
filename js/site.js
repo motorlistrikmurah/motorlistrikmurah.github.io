@@ -38,4 +38,50 @@
       });
     });
   });
+
+  /* Brosur lightbox */
+  var lb = document.getElementById("lightbox");
+  if (lb) {
+    var lbImg = document.getElementById("lb-img");
+    var lbTitle = document.getElementById("lb-title");
+    var lbZoom = document.getElementById("lb-zoom");
+    var lbClose = document.getElementById("lb-close");
+    var lbStage = document.getElementById("lb-stage");
+    var lastFocus = null;
+
+    function setZoom(on) {
+      lb.classList.toggle("is-zoomed", on);
+      lbZoom.setAttribute("aria-pressed", String(on));
+      lbZoom.textContent = on ? "Perkecil" : "Perbesar";
+      if (!on) { lbStage.scrollTop = 0; lbStage.scrollLeft = 0; }
+    }
+    function openLb(src, title, alt) {
+      lastFocus = document.activeElement;
+      lbImg.src = src;
+      lbImg.alt = alt || title;
+      lbTitle.textContent = title;
+      setZoom(false);
+      lb.hidden = false;
+      document.body.classList.add("lb-open");
+      lbClose.focus();
+    }
+    function closeLb() {
+      lb.hidden = true;
+      document.body.classList.remove("lb-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.querySelectorAll(".brosur-zoom").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var img = btn.querySelector("img");
+        openLb(btn.getAttribute("data-full"), btn.getAttribute("data-title"), img ? img.alt : "");
+      });
+    });
+    lbZoom.addEventListener("click", function () { setZoom(!lb.classList.contains("is-zoomed")); });
+    lbImg.addEventListener("click", function () { setZoom(!lb.classList.contains("is-zoomed")); });
+    lbClose.addEventListener("click", closeLb);
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbStage) closeLb(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !lb.hidden) closeLb();
+    });
+  }
 })();
