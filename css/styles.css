@@ -1343,3 +1343,328 @@ body.lb-open { overflow: hidden; }
   .cf-card, .poster, .poster img, .poster-info, .cf-amb { transition: none; }
 }
 
+
+/* =========================================================
+   IRON MAN / STARK HELMET HUD — full-page theme
+   ========================================================= */
+
+/* --- Full-page futuristic backdrop --- */
+body {
+  background: #03060b;
+  position: relative;
+}
+.hud-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 38% at 50% 0%, rgba(0, 170, 255, 0.20), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 12% 38%, rgba(229, 184, 91, 0.07), transparent 70%),
+    radial-gradient(ellipse 50% 32% at 88% 62%, rgba(0, 229, 255, 0.10), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(0, 120, 220, 0.12), transparent 70%),
+    linear-gradient(180deg, #050a14 0%, #03060b 35%, #04080f 70%, #020408 100%);
+}
+/* fine telemetry scanlines */
+.hud-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(0, 229, 255, 0.035) 0 1px, transparent 1px 4px);
+}
+/* faint vignette */
+.hud-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+/* holographic perspective grid (floor) */
+.hud-bg-grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 75%;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 229, 255, 0.16) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgba(0, 229, 255, 0.14) 0 1px, transparent 1px 64px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 55%, #000 100%);
+  opacity: 0.55;
+}
+/* faint HUD arc rings */
+.hud-bg-rings {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: min(120vw, 1100px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -30%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgba(0, 229, 255, 0.10) 31% 31.3%, transparent 31.3% 44%, rgba(229, 184, 91, 0.08) 44% 44.25%, transparent 44.25% 49.5%, rgba(0, 229, 255, 0.07) 49.5% 49.8%, transparent 49.8%);
+  -webkit-mask-image: repeating-conic-gradient(#000 0deg 14deg, transparent 14deg 18deg);
+  mask-image: repeating-conic-gradient(#000 0deg 14deg, transparent 14deg 18deg);
+}
+/* tech pillars on left/right edges */
+.hud-bg-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(14px, 3.2vw, 46px);
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 229, 255, 0.22) 0 2px, transparent 2px 46px, rgba(229, 184, 91, 0.28) 46px 48px, transparent 48px 120px),
+    linear-gradient(90deg, rgba(0, 120, 200, 0.16), rgba(0, 229, 255, 0.05) 60%, transparent);
+  border-inline: 1px solid rgba(0, 229, 255, 0.14);
+}
+.hud-bg-pillar-l { left: 0; }
+.hud-bg-pillar-r { right: 0; transform: scaleX(-1); }
+
+main, .foot { position: relative; }
+
+.top {
+  background: rgba(4, 8, 14, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.35);
+  box-shadow: 0 1px 0 rgba(229, 184, 91, 0.18), 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Hero blends into the page background --- */
+.hero { background: transparent; }
+.hero-visual.hud {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.hero-visual.hud::before,
+.hero-visual.hud::after { display: none; }
+.hero-visual img {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+.hero-copy h1 { text-shadow: 0 0 24px rgba(0, 229, 255, 0.25); }
+@media (max-width: 899px) {
+  .hero { min-height: 0; }
+  .hero-visual .callouts {
+    background: rgba(6, 12, 22, 0.6);
+    border-top: 1px solid rgba(0, 229, 255, 0.18);
+  }
+}
+
+/* --- HUD section dividers --- */
+.hud-div {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.35rem, 1.5vw, 0.9rem);
+  padding-top: 1.6rem;
+  position: relative;
+}
+.hud-div-br {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(14px, 3vw, 26px);
+  height: 46px;
+  border: 2px solid rgba(0, 229, 255, 0.85);
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.55));
+}
+.hud-div-br-l { border-right: 0; }
+.hud-div-br-r { border-left: 0; }
+.hud-div-br::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  width: 6px;
+  border-top: 1px solid rgba(229, 184, 91, 0.85);
+  border-bottom: 1px solid rgba(229, 184, 91, 0.85);
+}
+.hud-div-br-l::after { left: 5px; border-left: 1px solid rgba(229, 184, 91, 0.85); }
+.hud-div-br-r::after { right: 5px; border-right: 1px solid rgba(229, 184, 91, 0.85); }
+.hud-div-line {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  overflow: visible;
+}
+.hud-div-line path { fill: none; vector-effect: non-scaling-stroke; }
+.hud-div-line .ln-c { stroke: rgba(0, 229, 255, 0.9); stroke-width: 1.6; filter: drop-shadow(0 0 3px rgba(0, 229, 255, 0.6)); }
+.hud-div-line .ln-g { stroke: rgba(229, 184, 91, 0.8); stroke-width: 1.1; }
+.hud-div-line .tk { stroke: rgba(0, 229, 255, 0.55); stroke-width: 1; }
+.hud-div-label {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  font-family: "Orbitron", "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  text-align: center;
+  color: #7ff2ff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.75), 0 0 22px rgba(0, 229, 255, 0.35);
+  letter-spacing: 0.12em;
+  padding: 0 0.2rem;
+}
+.hud-div-label span { font-size: clamp(0.7rem, 2.2vw, 0.9rem); }
+.hud-div-label b { font-size: clamp(0.62rem, 2vw, 0.82rem); font-weight: 700; white-space: nowrap; }
+.hud-div + .section { padding-top: 1.2rem; }
+.section { padding-bottom: 2.2rem; }
+
+/* --- Translucent HUD glass panels with corner brackets --- */
+.hud:not(.hero-visual) {
+  background: rgba(6, 12, 22, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 229, 255, 0.38);
+  box-shadow:
+    inset 0 0 0 4px rgba(6, 12, 22, 0.35),
+    inset 0 0 0 5px rgba(229, 184, 91, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 22px rgba(0, 229, 255, 0.08),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+.hud:not(.hero-visual)::before {
+  top: 7px; left: 7px;
+  width: 18px; height: 18px;
+  border-top: 2px solid var(--cyan);
+  border-left: 2px solid var(--cyan);
+  filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.6));
+}
+.hud:not(.hero-visual)::after {
+  right: 7px; bottom: 7px;
+  width: 18px; height: 18px;
+  border-right: 2px solid var(--gold-2);
+  border-bottom: 2px solid var(--gold-2);
+  filter: drop-shadow(0 0 4px rgba(229, 184, 91, 0.55));
+}
+.branch.hud, .brosur.hud { overflow: hidden; }
+.table-scroll.hud { background: rgba(6, 12, 22, 0.84); }
+.price-table thead th { background: rgba(8, 14, 24, 0.95); }
+.price-table td, .price-table tbody th { color: #eef3fa; }
+.price-table tbody th, .price-table .otr { color: var(--gold-2); }
+.module p, .indent p, .section-lead, address, .hero-lead { color: #b4c3d4; }
+.cf-detail.hud { background: rgba(6, 12, 22, 0.82); }
+
+/* coverflow frame in HUD style */
+.cf {
+  border-radius: 0;
+  border-color: rgba(0, 229, 255, 0.35);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+
+/* --- Beveled gold HUD brand filter tabs --- */
+.gal-tabs { gap: 0.55rem; }
+.gal-tab {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  min-height: 2.7rem;
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(180deg, rgba(229, 184, 91, 0.85), rgba(229, 184, 91, 0.45));
+  color: var(--gold-2);
+  font-family: "Orbitron", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  transition: filter 0.25s, color 0.25s, background 0.25s;
+}
+.gal-tab::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(22, 28, 40, 0.96), rgba(8, 12, 20, 0.96));
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0 50%);
+}
+.gal-tab:hover { filter: drop-shadow(0 0 8px rgba(229, 184, 91, 0.45)); }
+.gal-tab.is-on {
+  border: 0;
+  color: #1a1205;
+  background: linear-gradient(180deg, #ffe1a0, #d9a94a);
+  box-shadow: none;
+  text-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(245, 199, 107, 0.7)) drop-shadow(0 0 22px rgba(229, 184, 91, 0.35));
+}
+.gal-tab.is-on::before {
+  background: linear-gradient(180deg, #f8d58a 0%, #e5b85b 55%, #c9973f 100%);
+}
+.gal-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.foot {
+  border-top: 0;
+  background: linear-gradient(180deg, transparent, rgba(2, 4, 8, 0.6));
+}
+@media (max-width: 420px) {
+  .gal-tab { padding: 0.55rem 1.1rem; font-size: 0.74rem; }
+  .hud-div-br { height: 40px; }
+}
+
+/* hero image: stronger edge fade so it melts into the full-page backdrop */
+.hero-visual.hud::before,
+.hero-visual.hud::after {
+  display: block;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  filter: none;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-visual.hud::before {
+  background:
+    linear-gradient(90deg, #03060b 0%, rgba(3, 6, 11, 0.85) 8%, rgba(3, 6, 11, 0) 30%),
+    linear-gradient(270deg, #03060b 0%, rgba(3, 6, 11, 0) 14%);
+}
+.hero-visual.hud::after {
+  background:
+    linear-gradient(180deg, #03060b 0%, rgba(3, 6, 11, 0) 16%),
+    linear-gradient(0deg, #03060b 0%, rgba(3, 6, 11, 0.7) 8%, rgba(3, 6, 11, 0) 28%);
+}
+.hero-visual .ring, .hero-visual .scan { z-index: 2; }
+@media (max-width: 899px) {
+  .hero-visual.hud::before {
+    background: linear-gradient(90deg, #03060b 0%, rgba(3, 6, 11, 0) 10%, rgba(3, 6, 11, 0) 90%, #03060b 100%);
+  }
+  .hero-visual.hud::after {
+    background: linear-gradient(180deg, #03060b 0%, rgba(3, 6, 11, 0) 14%);
+  }
+}
+
+/* hero: fade the photo itself to transparent (mask) so the real page backdrop shows through — no colour seam */
+.hero-visual.hud::before,
+.hero-visual.hud::after { display: none; }
+.hero-visual {
+  --hero-mask:
+    linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 9%, #000 32%, #000 90%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%);
+  -webkit-mask-image: var(--hero-mask);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--hero-mask);
+  mask-composite: intersect;
+}
+.hero-visual img {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+@media (max-width: 899px) {
+  .hero-visual {
+    --hero-mask:
+      linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 12%, #000 100%);
+  }
+}
