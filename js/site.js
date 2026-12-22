@@ -58,6 +58,7 @@
 
   function waLocation(a) {
     if (a.classList.contains("top-wa")) return "header";
+    if (a.classList.contains("faq-cta")) return "faq_cta";
     if (a.closest(".hero")) return "hero";
     if (a.classList.contains("brosur-cta")) return "brosur_promo";
     if (a.closest("#lightbox")) return "brosur_lightbox";
@@ -214,4 +215,12 @@
       if (e.key === "Escape" && !lb.hidden) closeLb();
     });
   }
+
+  /* FAQ accordion: track when a visitor expands a question */
+  document.querySelectorAll("#faq details.faq-item").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      window.hfTrackEvent("faq_open", { question: txt(d.querySelector(".faq-q")) });
+    });
+  });
 })();
