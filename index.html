@@ -688,7 +688,10 @@
               <p class="mod-k">PURWOREJO</p>
               <h3>HF Autobike Purworejo</h3>
               <address>Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse</address>
-              <a class="btn btn-cyan" href="https://maps.app.goo.gl/D83drwfiUnGVkQhr6" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
+              <div class="branch-actions">
+                <a class="btn btn-cyan" href="https://maps.app.goo.gl/D83drwfiUnGVkQhr6" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="purworejo" data-branch-source="showroom_purworejo" aria-haspopup="dialog">Chat Sales Purworejo</button>
+              </div>
             </div>
           </article>
           <article class="hud branch">
@@ -697,7 +700,10 @@
               <p class="mod-k">KEBUMEN</p>
               <h3>HF Autobike Kebumen</h3>
               <address>Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen</address>
-              <a class="btn btn-cyan" href="https://www.google.com/maps/search/?api=1&amp;query=HF%20Autobike%20Jl.%20Tentara%20Pelajar%20No.%2050%2C%20selatan%20Samsat%20Kebumen" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
+              <div class="branch-actions">
+                <a class="btn btn-cyan" href="https://www.google.com/maps/search/?api=1&amp;query=HF%20Autobike%20Jl.%20Tentara%20Pelajar%20No.%2050%2C%20selatan%20Samsat%20Kebumen" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="kebumen" data-branch-source="showroom_kebumen" aria-haspopup="dialog">Chat Sales Kebumen</button>
+              </div>
             </div>
           </article>
         </div>
@@ -771,6 +777,13 @@
             <strong>0822-2575-2556</strong>
           </a>
           <p class="also">WhatsApp tim 2: <a href="https://wa.me/6282225747738">0822-2574-7738</a></p>
+          <div class="contact-branch">
+            <p class="mod-k">SALES CABANG</p>
+            <div class="contact-branch-btns">
+              <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="purworejo" data-branch-source="kontak" aria-haspopup="dialog">Pilih Sales Purworejo</button>
+              <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="kebumen" data-branch-source="kontak" aria-haspopup="dialog">Pilih Sales Kebumen</button>
+            </div>
+          </div>
         </div>
 
         <div class="hud social" id="sosial">
@@ -843,5 +856,6 @@
   <script src="js/site.js"></script>
   <script src="js/pricelist.js"></script>
   <script src="js/katalog.js"></script>
+  <script src="js/branch-sales.js"></script>
 </body>
 </html>

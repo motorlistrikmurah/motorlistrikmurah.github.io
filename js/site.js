@@ -129,7 +129,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target;
     var a = t && t.closest ? t.closest("a[href]") : null;
-    if (!a) return;
+    if (!a || a.classList.contains("bs-wa")) return;
     var href = a.href || "";
     if (/(^|\/\/|\.)(wa\.me|api\.whatsapp\.com|whatsapp\.com)\//i.test(href)) {
       var ctx = waContext(a);

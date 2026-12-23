@@ -160,7 +160,7 @@
           <h1 id="seo-title">Dealer Motor Listrik Kebumen</h1>
           <p class="seo-lead">HF Autobike Kebumen adalah dealer motor listrik premium di Kebumen untuk merek <strong>ALVA</strong>, <strong>Yadea</strong>, <strong>Polytron</strong>, dan <strong>VinFast</strong> (inden). Lihat harga OTR, layanan kredit, tukar tambah, dan lokasi showroom di halaman ini.</p>
           <div class="seo-hero-actions">
-            <a class="btn btn-cyan seo-wa" href="https://wa.me/6282225752556?text=Halo%20HF%20Autobike%2C%20saya%20ingin%20tanya%20motor%20listrik%20di%20Kebumen." target="_blank" rel="noopener noreferrer" data-model="" data-brand="">Chat WA Dealer Kebumen</a>
+            <button type="button" class="btn btn-cyan bs-trigger" data-branch-sales="kebumen" data-branch-source="seo_hero" aria-haspopup="dialog">Chat Sales Kebumen</button>
             <a class="btn btn-gold" href="#harga">Lihat Harga OTR</a>
           </div>
         </div>
@@ -192,7 +192,8 @@
             <p><a href="https://wa.me/6282225752556" class="seo-wa" target="_blank" rel="noopener noreferrer" data-model="" data-brand="">0822-2575-2556</a></p>
             <div class="seo-branch-cta">
               <a class="btn btn-cyan" href="https://www.google.com/maps/search/?api=1&amp;query=HF%20Autobike%20Jl.%20Tentara%20Pelajar%20No.%2050%2C%20selatan%20Samsat%20Kebumen" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
-              <a class="btn btn-gold seo-wa" href="https://wa.me/6282225752556?text=Halo%20HF%20Autobike%2C%20saya%20ingin%20datang%20ke%20showroom%20Kebumen." target="_blank" rel="noopener noreferrer" data-model="" data-brand="">Tanya Lokasi via WA</a>
+              <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="kebumen" data-branch-source="seo_lokasi" aria-haspopup="dialog">Chat Sales Kebumen</button>
+              <button type="button" class="btn btn-cyan bs-trigger" data-branch-sales="kebumen" data-branch-source="seo_lokasi_tim" aria-haspopup="dialog">Pilih Tim Sales Kebumen (Efri · Alung · Laras)</button>
             </div>
           </article>
           <article class="hud seo-loc-card">
@@ -351,6 +352,7 @@
           <h2 id="cta-title">Tanya Motor Listrik di Kebumen</h2>
           <p>Konsultasi unit, harga OTR, simulasi kredit, dan tukar tambah langsung dengan tim HF Autobike Kebumen.</p>
           <a class="btn btn-cyan seo-wa" href="https://wa.me/6282225752556?text=Halo%20HF%20Autobike%2C%20saya%20ingin%20tanya%20motor%20listrik%20di%20Kebumen." target="_blank" rel="noopener noreferrer" data-model="" data-brand="">Chat WhatsApp 0822-2575-2556</a>
+          <button type="button" class="btn btn-gold bs-trigger seo-mt" data-branch-sales="kebumen" data-branch-source="seo_cta" aria-haspopup="dialog">Pilih Tim Sales Kebumen (Efri · Alung · Laras)</button>
         </article>
       </div>
     </section>
@@ -376,6 +378,7 @@
       <p>© 2026 HF Autobike</p>
     </div>
   </footer>
+  <script src="js/branch-sales.js"></script>
   <script>
   (function () {
     var loc = "seo_" + (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
@@ -397,7 +400,7 @@
     }
     document.addEventListener("click", function (e) {
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-      if (!a || typeof gtag !== "function") return;
+      if (!a || typeof gtag !== "function" || a.classList.contains("bs-wa")) return;
       var href = a.getAttribute("href") || "";
       if (/(^|\/\/|\.)wa\.me\//i.test(a.href || "")) {
         gtag("event", "wa_click", {
