@@ -1931,3 +1931,33 @@ a.seo-x:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 1
 .foot-seo p { font-family: "Orbitron", sans-serif; font-size: 0.7rem; letter-spacing: 0.12em; color: var(--cyan); margin-bottom: 0.45rem; }
 .foot-seo .seo-x-row { margin-top: 0; }
 .seo-page .foot a:not(.seo-x) { color: var(--cyan); }
+
+/* Poster color dots (Semua Unit) */
+.poster-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem;
+  margin-top: 0.3rem;
+}
+.poster-colors .dot {
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.poster-colors small {
+  font-size: 0.64rem;
+  color: var(--muted, #9fb0c3);
+  margin-left: 0.15rem;
+  white-space: nowrap;
+}
+.cf-detail .swatch, .swatch { max-width: 100%; }
+@media (max-width: 480px) {
+  .swatch { font-size: 0.78rem; padding: 0.28rem 0.5rem; min-height: 2.2rem; }
+  .poster-colors .dot { width: 0.55rem; height: 0.55rem; }
+  .poster-colors small { font-size: 0.6rem; }
+}
+.seo-color-dots { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; vertical-align: middle; margin: 0 0.4rem 0 0.1rem; }
+.seo-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); }

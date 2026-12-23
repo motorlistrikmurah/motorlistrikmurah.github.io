@@ -4,34 +4,40 @@
 
   var MODELS = [
     { id: "n3", brand: "alva", brandLabel: "ALVA", name: "ALVA N3 Next Gen", sim: "ALVA N3 NEXT GEN", otr: 18750000,
-      img: "n3-hitam", colors: [{ label: "Hitam", img: "n3-hitam", dot: "#15171c" }, { label: "Putih", img: "n3-putih", dot: "#f2f2f2" }],
+      img: "n3-hitam", colors: [{ label: "Shadow Black", img: "n3-hitam", dot: "#1c1d21" }, { label: "Glacier White", img: "n3-putih", dot: "#f2f4f6" }, { label: "Moonlight", img: "n3-moonlight", dot: "#b4b7be" }, { label: "Butterscotch Beige", img: "n3-butterscotch", dot: "#e6dcb4" }],
       speed: "80 km/jam", range: "140 km", power: "4,5 kW", battery: "3,3 kWh" },
     { id: "cervo-x-sewa", brand: "alva", brandLabel: "ALVA", name: "ALVA Cervo X Sewa Baterai", sim: "ALVA CERVO X (SEWA BATERAI)", otr: 33150000,
-      img: "cervo-x", speed: "103 km/jam", range: "125 km", power: "9,8 kW", battery: "3,3 kWh" },
+      img: "cervo-x", colors: [{ label: "Rocket Red", img: "cervo-x", dot: "#d8232a" }, { label: "Shadow Black", img: "cervo-x-shadow-black", dot: "#1c1d21" }, { label: "Glacier White", img: "cervo-x-glacier-white", dot: "#f2f4f6" }, { label: "Moonlight", img: "cervo-x-moonlight", dot: "#b4b7be" }],
+      speed: "103 km/jam", range: "125 km", power: "9,8 kW", battery: "3,3 kWh" },
     { id: "cervo-x-beli", brand: "alva", brandLabel: "ALVA", name: "ALVA Cervo X Beli Baterai", sim: "ALVA CERVO X (BELI BATERAI)", otr: 43650000,
-      img: "cervo-x", speed: "103 km/jam", range: "125 km", power: "9,8 kW", battery: "3,3 kWh" },
+      img: "cervo-x", colors: [{ label: "Rocket Red", img: "cervo-x", dot: "#d8232a" }, { label: "Shadow Black", img: "cervo-x-shadow-black", dot: "#1c1d21" }, { label: "Glacier White", img: "cervo-x-glacier-white", dot: "#f2f4f6" }, { label: "Moonlight", img: "cervo-x-moonlight", dot: "#b4b7be" }],
+      speed: "103 km/jam", range: "125 km", power: "9,8 kW", battery: "3,3 kWh" },
     { id: "cervo-q", brand: "alva", brandLabel: "ALVA", name: "ALVA Cervo Q Beli Baterai", sim: "ALVA CERVO Q (BELI BATERAI)", otr: 49750000,
-      img: "cervo-q", speed: "103 km/jam", range: "125 km", power: "9,8 kW", battery: "2 × 1,8 kWh" },
+      img: "cervo-q", colors: [{ label: "Viridian Green", img: "cervo-q", dot: "#40a184" }, { label: "Supernova Black White Accent", img: "cervo-q-supernova-black", dot: "#1c1d21" }, { label: "Halo White Black Accent", img: "cervo-q-halo-white", dot: "#f2f4f6" }, { label: "Moonlight", img: "cervo-q-moonlight", dot: "#b4b7be" }],
+      speed: "103 km/jam", range: "125 km", power: "9,8 kW", battery: "2 × 1,8 kWh" },
     { id: "one-xp", brand: "alva", brandLabel: "ALVA", name: "ALVA One XP Beli Baterai", sim: "ALVA ONE XP (BELI BATERAI)", otr: 46750000,
-      img: "one-xp", speed: "90 km/jam", range: "s.d. 140 km", power: "4 kW", battery: "2,7 kWh / baterai" },
+      img: "one-xp", colors: [{ label: "Casual Blue", img: "one-xp", dot: "#2a3264" }, { label: "Edgy Turquoise", img: "one-xp-edgy-turquoise", dot: "#2fc4dc" }, { label: "Halo White", img: "one-xp-halo-white", dot: "#f2f4f6" }, { label: "Indie Red", img: "one-xp-indie-red", dot: "#c8202f" }, { label: "Supernova Black", img: "one-xp-supernova-black", dot: "#1c1d21" }],
+      speed: "90 km/jam", range: "s.d. 140 km", power: "4 kW", battery: "2,7 kWh / baterai" },
     { id: "gt20", brand: "yadea", brandLabel: "Yadea", name: "Yadea GT 20", sim: "YADEA GT 20", otr: 15500000,
-      img: "gt20", speed: "51 km/jam", range: "80 km", power: "1.500 W", battery: "Graphene 72V 23Ah" },
+      img: "gt20", colors: [{ label: "Merah", img: "gt20", dot: "#ce0002" }, { label: "Biru", img: "gt20-biru", dot: "#194792" }, { label: "Putih", img: "gt20-putih", dot: "#f1f1f1" }, { label: "Abu-abu", img: "gt20-abu", dot: "#767676" }, { label: "Hitam", img: "gt20-hitam", dot: "#232323" }],
+      speed: "51 km/jam", range: "80 km", power: "1.500 W", battery: "Graphene 72V 23Ah" },
     { id: "rs20", brand: "yadea", brandLabel: "Yadea", name: "Yadea RS 20", sim: "YADEA RS 20", otr: 17950000,
-      img: "rs20", speed: "51 km/jam", range: "80 km", power: "1.200 W", battery: "Graphene 72V 23Ah" },
+      img: "rs20", colors: [{ label: "Krem", img: "rs20", dot: "#cbcbb3" }, { label: "Hitam", img: "rs20-hitam", dot: "#313232" }, { label: "Abu-abu", img: "rs20-abu", dot: "#afa3a0" }, { label: "Putih", img: "rs20-putih", dot: "#f2f2f1" }],
+      speed: "51 km/jam", range: "80 km", power: "1.200 W", battery: "Graphene 72V 23Ah" },
     { id: "gt80", brand: "yadea", brandLabel: "Yadea", name: "Yadea GT-80", sim: "YADEA GT-80", otr: 31000000,
-      img: "gt80-hitam", colors: [{ label: "Hitam", img: "gt80-hitam", dot: "#15171c" }, { label: "Merah", img: "gt80-merah", dot: "#d62828" }, { label: "Biru", img: "gt80-biru", dot: "#1f6fd1" }],
+      img: "gt80-hitam", colors: [{ label: "Glossy Black", img: "gt80-hitam", dot: "#15171c" }, { label: "Electric Red", img: "gt80-merah", dot: "#f1374a" }, { label: "Royal Blue", img: "gt80-biru", dot: "#4f83fd" }, { label: "Solo Gray", img: "gt80-solo-gray", dot: "#c5c9d2" }],
       speed: "90 km/jam", range: "120 km", power: "3.000 W", battery: "Lithium 72V 80Ah" },
     { id: "fox-200", brand: "polytron", brandLabel: "Polytron", name: "Polytron Fox 200", sim: "POLYTRON FOX 200", otr: 13600000,
-      img: "fox-200", colors: [{ label: "Hitam", img: "fox-200", dot: "#15171c" }, { label: "Putih", img: "fox-200-putih", dot: "#f2f2f2" }, { label: "Abu", img: "fox-200-abu", dot: "#8a8f98" }],
+      img: "fox-200", colors: [{ label: "Velora Black", img: "fox-200", dot: "#1c1d21" }, { label: "Milky White", img: "fox-200-putih", dot: "#f2f2f2" }, { label: "Lunara Grey", img: "fox-200-abu", dot: "#8a8f98" }],
       speed: "70 km/jam", range: "85 km", power: "1.500 W", battery: "1,94 kWh" },
     { id: "fox-350", brand: "polytron", brandLabel: "Polytron", name: "Polytron Fox 350", sim: "POLYTRON FOX 350", otr: 17950000,
-      img: "fox-350", colors: [{ label: "Putih", img: "fox-350", dot: "#f2f2f2" }, { label: "Merah", img: "fox-350-merah", dot: "#d62828" }, { label: "Hijau", img: "fox-350-hijau", dot: "#3fae5a" }, { label: "Abu", img: "fox-350-abu", dot: "#8a8f98" }],
+      img: "fox-350", colors: [{ label: "White Hustle", img: "fox-350", dot: "#f6f6f6" }, { label: "Red Rush", img: "fox-350-merah", dot: "#b20118" }, { label: "Green Flux", img: "fox-350-hijau", dot: "#1f7a6e" }, { label: "Gray Warrior", img: "fox-350-abu", dot: "#636362" }],
       speed: "95 km/jam", range: "130 km", power: "3.000 W", battery: "3,75 kWh" },
     { id: "fox-500", brand: "polytron", brandLabel: "Polytron", name: "Polytron Fox 500", sim: "POLYTRON FOX 500", otr: 42400000,
-      img: "fox-500", colors: [{ label: "Putih", img: "fox-500", dot: "#f2f2f2" }, { label: "Hijau", img: "fox-500-hijau", dot: "#3fae5a" }],
+      img: "fox-500", colors: [{ label: "Valiant White", img: "fox-500", dot: "#f2f2f2" }, { label: "Emerald Green", img: "fox-500-hijau", dot: "#1f8a5a" }],
       speed: "130 km/jam", range: "130 km", power: "5.000 W", battery: "3,89 kWh" },
     { id: "evo", brand: "vinfast", brandLabel: "VinFast", name: "VinFast EVO", sim: "VINFAST EVO", otr: 19845000, indent: true,
-      img: "evo-white", colors: [{ label: "Putih", img: "evo-white", dot: "#f2f2f2" }, { label: "Hitam Doff", img: "evo-black-matt", dot: "#15171c" }, { label: "Merah", img: "evo-red", dot: "#d62828" }, { label: "Olive", img: "evo-olive", dot: "#6b7a4a" }],
+      img: "evo-white", colors: [{ label: "Putih", img: "evo-white", dot: "#f2f2f2" }, { label: "Hitam", img: "evo-black-matt", dot: "#1c1d21" }, { label: "Merah", img: "evo-red", dot: "#d62828" }, { label: "Olive", img: "evo-olive", dot: "#6b7a4a" }],
       speed: "80 km/jam", range: "150 km", power: "5.200 W", battery: "2 × 1,5 kWh" },
     { id: "feliz", brand: "vinfast", brandLabel: "VinFast", name: "VinFast Feliz II", sim: "VINFAST FELIZ II", otr: 20845000, indent: true,
       img: "feliz-white", colors: [{ label: "Putih", img: "feliz-white", dot: "#f2f2f2" }, { label: "Hitam", img: "feliz-black", dot: "#15171c" }, { label: "Merah", img: "feliz-red", dot: "#d62828" }, { label: "Olive", img: "feliz-olive", dot: "#6b7a4a" }],
@@ -90,6 +96,9 @@
         '<span class="poster-brand">' + m.brandLabel + '</span>' +
         '<span class="poster-name">' + m.name + '</span>' +
         '<span class="poster-otr">OTR ' + rp(m.otr) + '</span>' +
+        (m.colors && m.colors.length > 1 ? '<span class="poster-colors" aria-label="Pilihan warna: ' + m.colors.map(function (c) { return c.label; }).join(", ") + '">' +
+          m.colors.map(function (c) { return '<i class="dot" style="background:' + c.dot + '" title="' + c.label + '"></i>'; }).join("") +
+          '<small>' + m.colors.length + ' warna</small></span>' : '') +
       '</span>';
     btn.addEventListener("click", function () { openBrand(m.brand, m.id, true); });
     grid.appendChild(btn);
