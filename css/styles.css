@@ -2181,3 +2181,18 @@ body.bs-open { overflow: hidden; }
   .bs-overlay, .bs-panel { transition: none; }
 }
 
+
+/* ===== Video promo ALVA N3 (Liburan Nataru) ===== */
+.brosur video.promo-video {
+  display: block;
+  margin-inline: auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(640px, 80vh);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid rgba(229, 184, 91, 0.35);
+  border-radius: 12px;
+}
