@@ -1723,3 +1723,63 @@ main, .foot { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   .faq-ico::before, .faq-ico::after, .faq-q { transition: none; }
 }
+
+/* --- HUD divider: subtle floating scanner (MT-15) --- */
+.hud-div { isolation: isolate; }
+.hud-div-label,
+.hud-div-br {
+  animation: hud-div-float 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+.hud-div-br-r { animation-delay: -2.4s; }
+@keyframes hud-div-float {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(3px); }
+}
+/* breathing glow on the reticle brackets (gold inner ticks) */
+.hud-div-br::after {
+  animation: hud-div-breathe 3.6s ease-in-out infinite;
+}
+@keyframes hud-div-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+/* scanner light sweep gliding left -> right across the divider lines + badge */
+.hud-div::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  top: 1.6rem;
+  bottom: 0;
+  left: 0;
+  width: 14%;
+  background: linear-gradient(90deg,
+    rgba(0, 229, 255, 0) 0%,
+    rgba(0, 229, 255, 0.16) 35%,
+    rgba(190, 250, 255, 0.42) 50%,
+    rgba(229, 184, 91, 0.18) 65%,
+    rgba(0, 229, 255, 0) 100%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translateX(-100%);
+  animation: hud-div-sweep 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+/* travel stays inside the divider: 14% width * 614% = ~86%, end edge ~100%.
+   fades in only once fully inside and out before the end, so nothing spills past the divider */
+@keyframes hud-div-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  6% { transform: translateX(0); opacity: 0; }
+  14% { opacity: 0.9; }
+  52% { opacity: 0.9; }
+  60% { transform: translateX(614%); opacity: 0; }
+  100% { transform: translateX(614%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-div-label,
+  .hud-div-br,
+  .hud-div-br::after,
+  .hud-div::after { animation: none; }
+  .hud-div::after { opacity: 0; }
+}
