@@ -1961,3 +1961,47 @@ a.seo-x:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 1
 }
 .seo-color-dots { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; vertical-align: middle; margin: 0 0.4rem 0 0.1rem; }
 .seo-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); }
+
+/* --- Official HF Autobike gold logo (header, footer) --- */
+.brand:has(.brand-logo-img) {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  letter-spacing: normal;
+  padding: 0.25rem 0;
+}
+.brand-logo-img {
+  display: block;
+  height: 44px;
+  width: auto;
+  filter: drop-shadow(0 0 6px rgba(229, 184, 91, 0.38)) drop-shadow(0 0 1px rgba(255, 226, 160, 0.35));
+  transition: filter 0.25s ease;
+}
+.brand:hover .brand-logo-img,
+.brand:focus-visible .brand-logo-img {
+  filter: drop-shadow(0 0 10px rgba(240, 200, 120, 0.6)) drop-shadow(0 0 1px rgba(255, 236, 190, 0.5));
+}
+.brand:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+@media (min-width: 1100px) {
+  .brand:has(.brand-logo-img) { margin-right: 1.4rem; }
+}
+@media (max-width: 1099px) {
+  .brand-logo-img { height: 38px; }
+}
+@media (max-width: 420px) {
+  .brand-logo-img { height: 34px; }
+}
+.foot-logo {
+  display: inline-block;
+  margin: 0.2rem 0 0.6rem;
+  text-decoration: none;
+}
+.foot-logo-img {
+  display: block;
+  height: 78px;
+  width: auto;
+  filter: drop-shadow(0 0 10px rgba(229, 184, 91, 0.35));
+}
+@media (max-width: 480px) {
+  .foot-logo-img { height: 64px; }
+}
