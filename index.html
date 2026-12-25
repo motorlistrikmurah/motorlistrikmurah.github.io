@@ -471,6 +471,7 @@
               <div class="cf-cta">
                 <a class="btn btn-cyan" id="cf-wa" href="https://wa.me/6282225752556" target="_blank" rel="noopener noreferrer">Tanya WA</a>
                 <a class="btn btn-gold" id="cf-sim" href="#simulasi">Simulasi Kredit</a>
+                <button type="button" class="cf-video-btn" id="cf-video" hidden>▶ Tonton Video</button>
               </div>
             </article>
           </div>
@@ -494,10 +495,110 @@
       </div>
     </section>
 
+
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 04</span><b>// SIMULASI KREDIT</b></p>
+      <p class="hud-div-label"><span>SEC 04</span><b>// VIDEO PRODUK</b></p>
+      <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
+      <span class="hud-div-br hud-div-br-r"></span>
+    </div>
+
+    <section class="section" id="video-produk" aria-labelledby="video-produk-title">
+      <div class="wrap">
+        <p class="eyebrow">PRODUCT REELS</p>
+        <h2 id="video-produk-title">Galeri Video Produk</h2>
+        <p class="section-lead">Geser ke samping untuk menonton video ALVA N3 dan Yadea GT80. Ketuk putar pada video yang ingin dilihat.</p>
+
+        <div class="vg-toolbar">
+          <div class="vg-filters" role="tablist" aria-label="Filter video produk">
+            <button type="button" class="vg-chip is-on" role="tab" aria-selected="true" data-vg="semua">Semua (4)</button>
+            <button type="button" class="vg-chip" role="tab" aria-selected="false" data-vg="alva-n3">ALVA N3</button>
+            <button type="button" class="vg-chip" role="tab" aria-selected="false" data-vg="yadea-gt80">Yadea GT80</button>
+          </div>
+          <div class="vg-nav">
+            <button type="button" class="vg-arrow" id="vg-prev" aria-label="Video sebelumnya">‹</button>
+            <button type="button" class="vg-arrow" id="vg-next" aria-label="Video berikutnya">›</button>
+          </div>
+        </div>
+
+        <div class="vg-track" id="vg-track" tabindex="0" aria-label="Galeri video produk, geser ke samping">
+          <article class="vg-card" data-model="alva-n3">
+            <div class="vg-media">
+              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-alva-n3-promo-poster.jpg" width="540" height="960" aria-label="Video ALVA N3 Next Gen promo akhir tahun DP nol dan hadiah smartwatch">
+                <source src="assets/video/galeri-alva-n3-promo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="vg-body">
+              <span class="vg-badge">ALVA N3</span>
+              <h3>Promo Akhir Tahun</h3>
+              <p>DP nol protol dan hadiah smartwatch untuk ALVA N3 Next Gen.</p>
+              <div class="vg-cta">
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="purworejo" data-branch-source="video_alva_n3" aria-haspopup="dialog">Sales Purworejo</button>
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="kebumen" data-branch-source="video_alva_n3" aria-haspopup="dialog">Sales Kebumen</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="vg-card" data-model="alva-n3">
+            <div class="vg-media">
+              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-alva-n3-warna-poster.jpg" width="540" height="960" aria-label="Video pilihan warna studio ALVA N3 Next Gen">
+                <source src="assets/video/galeri-alva-n3-warna.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="vg-body">
+              <span class="vg-badge">ALVA N3</span>
+              <h3>Pilihan Warna Studio</h3>
+              <p>Moon Light Silver, Butterscotch Beige, dan Shadow Black.</p>
+              <div class="vg-cta">
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="purworejo" data-branch-source="video_alva_n3" aria-haspopup="dialog">Sales Purworejo</button>
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="kebumen" data-branch-source="video_alva_n3" aria-haspopup="dialog">Sales Kebumen</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="vg-card" data-model="yadea-gt80">
+            <div class="vg-media">
+              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-yadea-gt80-warna-poster.jpg" width="540" height="960" aria-label="Video showcase detail dan warna studio Yadea GT80">
+                <source src="assets/video/galeri-yadea-gt80-warna.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="vg-body">
+              <span class="vg-badge">Yadea GT80</span>
+              <h3>Showcase Detail &amp; Warna</h3>
+              <p>Desain maxi sporty, panel digital, dan detail bodi GT80.</p>
+              <div class="vg-cta">
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="purworejo" data-branch-source="video_yadea_gt80" aria-haspopup="dialog">Sales Purworejo</button>
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="kebumen" data-branch-source="video_yadea_gt80" aria-haspopup="dialog">Sales Kebumen</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="vg-card" data-model="yadea-gt80">
+            <div class="vg-media">
+              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-yadea-gt80-trailer-poster.jpg" width="540" height="960" aria-label="Video mini trailer modern Yadea GT80">
+                <source src="assets/video/galeri-yadea-gt80-trailer.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="vg-body">
+              <span class="vg-badge">Yadea GT80</span>
+              <h3>Mini-Trailer Modern</h3>
+              <p>Tampilan stylish, modern, dan bertenaga untuk jalan harian.</p>
+              <div class="vg-cta">
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="purworejo" data-branch-source="video_yadea_gt80" aria-haspopup="dialog">Sales Purworejo</button>
+                <button type="button" class="btn btn-gold bs-trigger" data-branch-sales="kebumen" data-branch-source="video_yadea_gt80" aria-haspopup="dialog">Sales Kebumen</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="vg-hint">Geser kartu ke samping untuk melihat video lainnya.</p>
+      </div>
+    </section>
+
+    <div class="hud-div wrap" aria-hidden="true">
+      <span class="hud-div-br hud-div-br-l"></span>
+      <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
+      <p class="hud-div-label"><span>SEC 05</span><b>// SIMULASI KREDIT</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -616,7 +717,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 05</span><b>// HEMAT BIAYA</b></p>
+      <p class="hud-div-label"><span>SEC 06</span><b>// HEMAT BIAYA</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -673,7 +774,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 06</span><b>// SHOWROOM</b></p>
+      <p class="hud-div-label"><span>SEC 07</span><b>// SHOWROOM</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -714,7 +815,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 07</span><b>// TESTIMONI</b></p>
+      <p class="hud-div-label"><span>SEC 08</span><b>// TESTIMONI</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -779,7 +880,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 08</span><b>// FAQ LOKAL</b></p>
+      <p class="hud-div-label"><span>SEC 09</span><b>// FAQ LOKAL</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -827,7 +928,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 09</span><b>// KONTAK</b></p>
+      <p class="hud-div-label"><span>SEC 10</span><b>// KONTAK</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -918,5 +1019,6 @@
   <script src="js/pricelist.js"></script>
   <script src="js/katalog.js"></script>
   <script src="js/branch-sales.js"></script>
+  <script src="js/video-gallery.js"></script>
 </body>
 </html>

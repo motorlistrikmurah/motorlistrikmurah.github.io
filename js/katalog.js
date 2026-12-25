@@ -83,6 +83,7 @@
   function statusOf(m) { return m.indent ? "INDENT — KREDIVO & SHOPEE PAYLATER" : "READY STOCK"; }
 
   /* ---------- Poster grid (Semua Unit) ---------- */
+  var VIDEO_FOR = { "n3": "alva-n3", "gt80": "yadea-gt80" };
   MODELS.forEach(function (m) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -101,7 +102,23 @@
           '<small>' + m.colors.length + ' warna</small></span>' : '') +
       '</span>';
     btn.addEventListener("click", function () { openBrand(m.brand, m.id, true); });
-    grid.appendChild(btn);
+    if (VIDEO_FOR[m.id]) {
+      var cell = document.createElement("div");
+      cell.className = "poster-cell";
+      cell.appendChild(btn);
+      var watch = document.createElement("button");
+      watch.type = "button";
+      watch.className = "poster-video-btn";
+      watch.setAttribute("data-video-model", VIDEO_FOR[m.id]);
+      watch.textContent = "▶ Tonton Video";
+      watch.addEventListener("click", function () {
+        if (window.HFVideoGallery) window.HFVideoGallery.show(VIDEO_FOR[m.id]);
+      });
+      cell.appendChild(watch);
+      grid.appendChild(cell);
+    } else {
+      grid.appendChild(btn);
+    }
   });
 
   /* ---------- Tabs ---------- */
@@ -281,6 +298,13 @@
     }
     elSim.textContent = "Simulasi Kredit";
 
+    var videoBtn = document.getElementById("cf-video");
+    if (videoBtn) {
+      var videoKey = VIDEO_FOR[m.id];
+      videoBtn.hidden = !videoKey;
+      videoBtn.setAttribute("data-video-model", videoKey || "");
+    }
+
     // colors
     elSwatches.innerHTML = "";
     if (m.colors && m.colors.length > 1) {
@@ -395,3 +419,12 @@
 
   showAll();
 })();
+
+  (function () {
+    var videoBtn = document.getElementById("cf-video");
+    if (!videoBtn) return;
+    videoBtn.addEventListener("click", function () {
+      var key = videoBtn.getAttribute("data-video-model");
+      if (key && window.HFVideoGallery) window.HFVideoGallery.show(key);
+    });
+  })();
