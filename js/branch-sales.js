@@ -1,6 +1,8 @@
 /* HF Autobike - Branch Sales WhatsApp Selector (Purworejo & Kebumen)
    Opens a HUD modal with the 3 sales of the clicked branch.
-   Trigger: any element with data-branch-sales="purworejo" | "kebumen". */
+   Trigger: any element with data-branch-sales="purworejo" | "kebumen".
+   data-branch-sales="semua" (sticky WA button on every page) shows all 6 sales,
+   grouped by branch: Purworejo (Sony, Wulan, Siti) & Kebumen (Efri, Alung, Laras). */
 (function () {
   "use strict";
 
@@ -239,9 +241,53 @@
     });
   }
 
+  function cardHTML(s, b, label) {
+    return '<article class="bs-card" data-sales="' + esc(s.name) + '">' +
+        '<div class="bs-ava-wrap">' + avatarSVG(s.avatar, s.name) + '</div>' +
+        '<div class="bs-info">' +
+          '<p class="bs-name">' + esc(s.name) + '</p>' +
+          '<p class="bs-role">Sales ' + esc(label) + '</p>' +
+          '<p class="bs-num">' + esc(s.display) + '</p>' +
+        '</div>' +
+        '<a class="bs-wa" href="' + s.url + '" target="_blank" rel="noopener noreferrer" data-branch="' + b + '" data-sales="' + esc(s.name) + '" data-number="' + s.number + '" aria-label="Chat WA ' + esc(s.name) + ' ' + esc(s.display) + '">' +
+          '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6a9.4 9.4 0 0 0 3.6 3.2c1.3.6 1.9.6 2.5.5.8-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>' +
+          '<span>Chat WA</span></a>' +
+      '</article>';
+  }
+
+  function setAllMode(on) {
+    modal.classList.toggle("bs-all", on);
+    var tabs = modal.querySelector(".bs-tabs");
+    var main = modal.querySelector(".bs-main");
+    var sub = modal.querySelector(".bs-sub");
+    if (tabs) tabs.hidden = on;
+    if (main) main.hidden = on;
+    if (sub) sub.textContent = on
+      ? "Pilih salah satu dari 6 tim sales kami untuk chat langsung via WhatsApp."
+      : "Pilih salah satu tim sales untuk chat langsung via WhatsApp.";
+  }
+
+  function renderAll() {
+    currentBranch = "semua";
+    setAllMode(true);
+    modal.setAttribute("data-branch", "semua");
+    titleEl.textContent = "Pilih Sales HF Autobike";
+    listEl.removeAttribute("aria-labelledby");
+    listEl.setAttribute("aria-label", "Tim sales HF Autobike Purworejo dan Kebumen");
+    listEl.innerHTML = ["purworejo", "kebumen"].map(function (b) {
+      var data = BRANCHES[b];
+      return '<section class="bs-group" aria-labelledby="bs-group-' + b + '">' +
+        '<h3 class="bs-group-title" id="bs-group-' + b + '"><span>Cabang ' + esc(data.label) + '</span></h3>' +
+        '<div class="bs-group-list">' + data.sales.map(function (s) { return cardHTML(s, b, data.label); }).join("") + '</div>' +
+      '</section>';
+    }).join("");
+  }
+
   function render(branch) {
+    if (branch === "semua" || branch === "all") { renderAll(); return; }
     var b = BRANCHES[branch] ? branch : "purworejo";
     currentBranch = b;
+    setAllMode(false);
     var data = BRANCHES[b];
     modal.setAttribute("data-branch", b);
     titleEl.textContent = "Tim Sales HF Autobike " + data.label;
@@ -252,19 +298,8 @@
       t.tabIndex = on ? 0 : -1;
     });
     listEl.setAttribute("aria-labelledby", "bs-tab-" + b);
-    listEl.innerHTML = data.sales.map(function (s) {
-      return '<article class="bs-card" data-sales="' + esc(s.name) + '">' +
-        '<div class="bs-ava-wrap">' + avatarSVG(s.avatar, s.name) + '</div>' +
-        '<div class="bs-info">' +
-          '<p class="bs-name">' + esc(s.name) + '</p>' +
-          '<p class="bs-role">Sales ' + esc(data.label) + '</p>' +
-          '<p class="bs-num">' + esc(s.display) + '</p>' +
-        '</div>' +
-        '<a class="bs-wa" href="' + s.url + '" target="_blank" rel="noopener noreferrer" data-branch="' + b + '" data-sales="' + esc(s.name) + '" data-number="' + s.number + '" aria-label="Chat WA ' + esc(s.name) + ' ' + esc(s.display) + '">' +
-          '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6a9.4 9.4 0 0 0 3.6 3.2c1.3.6 1.9.6 2.5.5.8-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>' +
-          '<span>Chat WA</span></a>' +
-      '</article>';
-    }).join("");
+    listEl.removeAttribute("aria-label");
+    listEl.innerHTML = data.sales.map(function (s) { return cardHTML(s, b, data.label); });
   }
 
   function open(branch, source, trigger) {
@@ -299,6 +334,22 @@
     return sec ? sec.id : "lainnya";
   }
 
+  /* ---------- Sticky / floating WhatsApp button (all 6 sales) ---------- */
+  function buildSticky() {
+    if (document.querySelector(".wa-sticky")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "wa-sticky";
+    btn.setAttribute("data-branch-sales", "semua");
+    btn.setAttribute("data-branch-source", "sticky_wa");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-label", "Chat WhatsApp: pilih salah satu dari 6 sales HF Autobike Purworejo & Kebumen");
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6a9.4 9.4 0 0 0 3.6 3.2c1.3.6 1.9.6 2.5.5.8-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>' +
+      '<span class="wa-sticky-txt"><strong>Chat WA</strong><small>Pilih Sales</small></span>';
+    document.body.appendChild(btn);
+  }
+
   document.addEventListener("click", function (e) {
     var t = e.target && e.target.closest ? e.target.closest("[data-branch-sales]") : null;
     if (!t) return;
@@ -308,6 +359,7 @@
 
   window.hfBranchSales = { open: open, close: close };
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  function init() { build(); buildSticky(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

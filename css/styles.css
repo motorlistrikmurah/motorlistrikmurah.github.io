@@ -2518,3 +2518,140 @@ body.bs-open { overflow: hidden; }
   .vg-card { flex-basis: calc((100% - 1.5rem) / 3); max-width: calc((100% - 1.5rem) / 3); }
   .vg-hint { display: none; }
 }
+
+/* ===== Sticky WhatsApp button -> pilihan 6 sales (28 Des 2026) ===== */
+.wa-sticky {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 54px;
+  padding: 0.45rem 1rem 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid rgba(245, 199, 107, 0.85);
+  background: linear-gradient(180deg, #3fe08a, #1fbf6a);
+  color: #04130a;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(37, 211, 102, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+.wa-sticky svg { flex: none; display: block; }
+.wa-sticky-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+.wa-sticky-txt strong { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.03em; }
+.wa-sticky-txt small { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.wa-sticky:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 24px rgba(37, 211, 102, 0.6); }
+.wa-sticky:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+body.lb-open .wa-sticky,
+body.menu-open .wa-sticky {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.foot { padding-bottom: 5.5rem; }
+@media (max-width: 380px) {
+  .wa-sticky { min-height: 50px; padding: 0.4rem 0.85rem 0.4rem 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-sticky { transition: none; } }
+
+/* Modal mode "semua": 6 sales dikelompokkan per cabang */
+.bs-tabs[hidden], .bs-main[hidden] { display: none; }
+.bs-overlay.bs-all .bs-sub { margin-bottom: 0.7rem; }
+.bs-group + .bs-group { margin-top: 0.75rem; }
+.bs-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.45rem 0.2rem;
+  font-family: "Orbitron", "Plus Jakarta Sans", sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.bs-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(229, 184, 91, 0.6), rgba(0, 229, 255, 0.15));
+}
+.bs-group-list { display: grid; gap: 0.45rem; }
+.bs-overlay.bs-all .bs-card { padding: 0.45rem 0.6rem; gap: 0.6rem; grid-template-columns: 46px 1fr auto; }
+.bs-overlay.bs-all .bs-ava-wrap,
+.bs-overlay.bs-all .bs-avatar { width: 46px; height: 46px; }
+.bs-overlay.bs-all .bs-name { font-size: 0.96rem; }
+.bs-overlay.bs-all .bs-role { font-size: 0.62rem; margin-top: 0; }
+.bs-overlay.bs-all .bs-num { font-size: 0.8rem; }
+.bs-overlay.bs-all .bs-wa { min-height: 2.35rem; padding: 0.4rem 0.7rem; }
+@media (max-width: 380px) {
+  .bs-overlay.bs-all .bs-card { grid-template-columns: 42px 1fr auto; gap: 0.5rem; padding: 0.4rem 0.5rem; }
+  .bs-overlay.bs-all .bs-ava-wrap,
+  .bs-overlay.bs-all .bs-avatar { width: 42px; height: 42px; }
+  .bs-overlay.bs-all .bs-wa { grid-column: auto; width: auto; padding: 0.4rem 0.55rem; }
+}
+
+/* ===== Bukti layanan jemput & motor pengganti (di #testimoni) ===== */
+.testi-proofs {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+.testi-proofs .testi-feature { height: 100%; }
+.testi-proof .testi-photo {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  border: 0;
+  border-bottom: 1px solid rgba(229, 184, 91, 0.35);
+  background: #05070c;
+  cursor: zoom-in;
+  position: relative;
+  font: inherit;
+}
+.testi-proof .testi-photo img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: 8px;
+}
+.testi-proof .testi-photo:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+.testi-proof-text {
+  margin: 0;
+  color: #d5e0ec;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.testi-proof-text strong { color: var(--gold-2); }
+.testi-proof-hint {
+  margin: 0;
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.testi-layout { margin-top: 1rem; }
+@media (min-width: 760px) {
+  .testi-proofs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 1.1rem; }
+}
+@media (min-width: 900px) {
+  .testi-layout { grid-template-columns: minmax(0, 1fr); }
+  .testi-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .testi-proof-text { font-size: 0.9rem; }
+}
+
+/* Saat modal 6 sales terbuka, tombol sticky tetap terlihat di bawah panel */
+body.bs-open .wa-sticky { z-index: 210; }
+.bs-overlay.bs-all { padding-bottom: 5.2rem; align-items: flex-start; padding-top: 0.7rem; }
+.bs-overlay.bs-all .bs-panel { max-height: calc(100vh - 6.2rem); max-height: calc(100dvh - 6.2rem); }
+@media (min-width: 760px) {
+  .bs-overlay.bs-all { align-items: center; padding-bottom: 5.6rem; }
+}

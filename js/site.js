@@ -192,7 +192,11 @@
       lb.hidden = false;
       document.body.classList.add("lb-open");
       if (typeof window.hfTrackEvent === "function") {
-        window.hfTrackEvent("brochure_zoom", { brochure_name: title || "", brochure_src: src || "" });
+        if (src && src.indexOf("bukti-layanan") !== -1) {
+          window.hfTrackEvent("proof_zoom", { image_name: title || "", image_src: src || "" });
+        } else {
+          window.hfTrackEvent("brochure_zoom", { brochure_name: title || "", brochure_src: src || "" });
+        }
       }
       lbClose.focus();
     }
@@ -201,7 +205,7 @@
       document.body.classList.remove("lb-open");
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
-    document.querySelectorAll(".brosur-zoom").forEach(function (btn) {
+    document.querySelectorAll(".brosur-zoom, .img-zoom").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var img = btn.querySelector("img");
         openLb(btn.getAttribute("data-full"), btn.getAttribute("data-title"), img ? img.alt : "");
