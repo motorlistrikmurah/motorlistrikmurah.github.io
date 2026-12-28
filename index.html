@@ -188,7 +188,7 @@
   <link rel="preload" href="assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-ev-lab.jpg" as="image">
-  <link rel="stylesheet" href="css/styles.css?v=20261228">
+  <link rel="stylesheet" href="css/styles.css?v=20261228b">
   <!-- Structured data: FAQ Motor Listrik Purworejo & Kebumen -->
   <script type="application/ld+json">
   {
@@ -542,9 +542,11 @@
 
           <article class="vg-card" data-model="alva-n3">
             <div class="vg-media">
-              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-alva-n3-warna-poster.jpg" width="540" height="960" aria-label="Video pilihan warna studio ALVA N3 Next Gen">
+              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-alva-n3-warna-poster.jpg?v=20261228b" width="540" height="960" aria-label="Video pilihan warna studio ALVA N3 Next Gen">
                 <source src="assets/video/galeri-alva-n3-warna.mp4" type="video/mp4">
               </video>
+              <!-- Sampul cadangan: sebagian browser HP menampilkan frame awal video (Moon Light Silver, ada bercak putih) dan mengabaikan poster. -->
+              <img class="vg-cover" src="assets/video/galeri-alva-n3-warna-poster.jpg?v=20261228b" alt="" aria-hidden="true" width="540" height="960" decoding="async">
             </div>
             <div class="vg-body">
               <span class="vg-badge">ALVA N3</span>
@@ -1035,7 +1037,7 @@
   <script src="js/site.js?v=20261228"></script>
   <script src="js/pricelist.js"></script>
   <script src="js/katalog.js"></script>
-  <script src="js/branch-sales.js?v=20261228"></script>
-  <script src="js/video-gallery.js"></script>
+  <script src="js/branch-sales.js?v=20261228b"></script>
+  <script src="js/video-gallery.js?v=20261228b"></script>
 </body>
 </html>

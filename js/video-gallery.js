@@ -56,4 +56,14 @@
       section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
   };
+
+  /* Sampul cadangan di atas video sampai video mulai diputar / digeser */
+  Array.prototype.forEach.call(track.querySelectorAll(".vg-cover"), function (cover) {
+    var v = cover.parentNode.querySelector("video");
+    if (!v) return;
+    function hide() { cover.hidden = true; }
+    v.addEventListener("play", hide);
+    v.addEventListener("playing", hide);
+    v.addEventListener("seeked", function () { if (v.currentTime > 0.05) hide(); });
+  });
 })();

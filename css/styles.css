@@ -2655,3 +2655,20 @@ body.bs-open .wa-sticky { z-index: 210; }
 @media (min-width: 760px) {
   .bs-overlay.bs-all { align-items: center; padding-bottom: 5.6rem; }
 }
+
+/* Sampul cadangan video ALVA N3 Pilihan Warna Studio (HP yang mengabaikan poster) */
+.vg-media { position: relative; }
+.vg-cover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 64px;
+  width: 100%;
+  height: calc(100% - 64px);
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  background: #05070c;
+}
+.vg-cover[hidden] { display: none; }
