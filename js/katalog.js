@@ -30,19 +30,16 @@
     { id: "fox-200", brand: "polytron", brandLabel: "Polytron", name: "Polytron Fox 200", sim: "POLYTRON FOX 200", otr: 13600000,
       img: "fox-200", colors: [{ label: "Velora Black", img: "fox-200", dot: "#1c1d21" }, { label: "Milky White", img: "fox-200-putih", dot: "#f2f2f2" }, { label: "Lunara Grey", img: "fox-200-abu", dot: "#8a8f98" }],
       speed: "70 km/jam", range: "85 km", power: "1.500 W", battery: "1,94 kWh" },
-    { id: "fox-350", brand: "polytron", brandLabel: "Polytron", name: "Polytron Fox 350", sim: "POLYTRON FOX 350", otr: 17950000,
-      img: "fox-350", colors: [{ label: "White Hustle", img: "fox-350", dot: "#f6f6f6" }, { label: "Red Rush", img: "fox-350-merah", dot: "#b20118" }, { label: "Green Flux", img: "fox-350-hijau", dot: "#1f7a6e" }, { label: "Gray Warrior", img: "fox-350-abu", dot: "#636362" }],
-      speed: "95 km/jam", range: "130 km", power: "3.000 W", battery: "3,75 kWh" },
     { id: "fox-500", brand: "polytron", brandLabel: "Polytron", name: "Polytron Fox 500", sim: "POLYTRON FOX 500", otr: 42400000,
       img: "fox-500", colors: [{ label: "Valiant White", img: "fox-500", dot: "#f2f2f2" }, { label: "Emerald Green", img: "fox-500-hijau", dot: "#1f8a5a" }],
       speed: "130 km/jam", range: "130 km", power: "5.000 W", battery: "3,89 kWh" },
-    { id: "evo", brand: "vinfast", brandLabel: "VinFast", name: "VinFast EVO", sim: "VINFAST EVO", otr: 19845000, indent: true,
+    { id: "evo", brand: "vinfast", brandLabel: "VinFast", name: "VinFast EVO", sim: "VINFAST EVO", otr: 19845000,
       img: "evo-white", colors: [{ label: "Putih", img: "evo-white", dot: "#f2f2f2" }, { label: "Hitam", img: "evo-black-matt", dot: "#1c1d21" }, { label: "Merah", img: "evo-red", dot: "#d62828" }, { label: "Olive", img: "evo-olive", dot: "#6b7a4a" }],
       speed: "80 km/jam", range: "150 km", power: "5.200 W", battery: "2 × 1,5 kWh" },
-    { id: "feliz", brand: "vinfast", brandLabel: "VinFast", name: "VinFast Feliz II", sim: "VINFAST FELIZ II", otr: 20845000, indent: true,
+    { id: "feliz", brand: "vinfast", brandLabel: "VinFast", name: "VinFast Feliz II", sim: "VINFAST FELIZ II", otr: 20845000,
       img: "feliz-white", colors: [{ label: "Putih", img: "feliz-white", dot: "#f2f2f2" }, { label: "Hitam", img: "feliz-black", dot: "#15171c" }, { label: "Merah", img: "feliz-red", dot: "#d62828" }, { label: "Olive", img: "feliz-olive", dot: "#6b7a4a" }],
       speed: "90 km/jam", range: "145 km", power: "5.200 W", battery: "2 × 1,5 kWh" },
-    { id: "viper", brand: "vinfast", brandLabel: "VinFast", name: "VinFast Viper", sim: "VINFAST VIPER", otr: 24445000, indent: true,
+    { id: "viper", brand: "vinfast", brandLabel: "VinFast", name: "VinFast Viper", sim: "VINFAST VIPER", otr: 24445000,
       img: "viper-white", colors: [{ label: "Putih", img: "viper-white", dot: "#f2f2f2" }, { label: "Hitam Doff", img: "viper-matte-black", dot: "#15171c" }, { label: "Abu", img: "viper-grey", dot: "#8a8f98" }, { label: "Merah Hitam", img: "viper-red-black", dot: "#a32020" }, { label: "Beige Hitam", img: "viper-beige-black", dot: "#cdbb9a" }],
       speed: "90 km/jam", range: "145 km", power: "5.200 W", battery: "2 × 1,5 kWh" }
   ];
@@ -80,7 +77,7 @@
 
   function rp(n) { return "Rp " + Number(n).toLocaleString("id-ID"); }
   function imgOf(m) { return IMG + (currentImg[m.id] || m.img) + ".jpg"; }
-  function statusOf(m) { return m.indent ? "INDENT — KREDIVO & SHOPEE PAYLATER" : "READY STOCK"; }
+  function statusOf(m) { return m.brand === "vinfast" ? "TERSEDIA DI HF AUTOBIKE" : "READY STOCK"; }
 
   /* ---------- Poster grid (Semua Unit) ---------- */
   var VIDEO_FOR = { "n3": "alva-n3", "gt80": "yadea-gt80" };
@@ -279,7 +276,7 @@
     if (!m) return;
     elBrand.textContent = m.brandLabel;
     elStatus.textContent = statusOf(m);
-    elStatus.classList.toggle("is-indent", !!m.indent);
+    elStatus.classList.toggle("is-indent", m.brand === "vinfast");
     elName.textContent = m.name;
     elOtr.textContent = rp(m.otr);
     elSpecs.innerHTML =
@@ -287,11 +284,11 @@
       badge("range", m.range, "Jarak Tempuh") +
       badge("power", m.power, "Daya Motor") +
       badge("battery", m.battery, "Baterai");
-    elNote.hidden = !m.indent;
+    elNote.hidden = m.brand !== "vinfast";
 
-    if (m.indent) {
-      elWa.textContent = "Tanya WA Info Indent";
-      elWa.href = WA + "?text=" + encodeURIComponent("Halo HF Autobike, saya ingin info inden " + m.name + ".");
+    if (m.brand === "vinfast") {
+      elWa.textContent = "Tanya WA VinFast";
+      elWa.href = WA + "?text=" + encodeURIComponent("Halo HF Autobike, saya ingin bertanya tentang " + m.name + ".");
     } else {
       elWa.textContent = "Tanya WA";
       elWa.href = WA + "?text=" + encodeURIComponent("Halo HF Autobike, saya ingin bertanya tentang " + m.name + ".");

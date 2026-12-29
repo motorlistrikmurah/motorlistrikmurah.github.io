@@ -64,7 +64,7 @@
     if (a.closest("#lightbox")) return "brosur_lightbox";
     if (a.classList.contains("promo-cta") || a.closest("#promo")) return "promo";
     if (a.id === "cf-wa") return "katalog_detail";
-    if (a.closest("#vinfast")) return "vinfast_indent";
+    if (a.closest("#vinfast")) return "vinfast";
     if (a.id === "sim-wa") return "simulasi_kredit";
     if (a.closest("#katalog")) return "katalog";
     if (a.closest("#pricelist")) return "pricelist";
