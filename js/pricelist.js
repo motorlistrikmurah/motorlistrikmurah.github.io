@@ -58,7 +58,7 @@
       payOut.textContent = "—";
       note.hidden = false;
       wa.textContent = "Tanya VinFast via WA";
-      wa.href = WA + "?text=" + encodeURIComponent("Halo HF Autobike, saya ingin bertanya tentang " + model.name + " (kredit via Kredivo).");
+      wa.href = WA + "?text=" + encodeURIComponent("Halo HF Autobike, saya ingin bertanya tentang " + model.name + ".");
       return;
     }
 
