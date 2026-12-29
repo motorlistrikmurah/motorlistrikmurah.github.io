@@ -2772,3 +2772,21 @@ aside.vf-info.seo-indent-box { display: grid; gap: 1rem; }
   aside.vf-info.seo-indent-box img { width: 100%; height: auto; border-radius: 10px; }
 }
 
+
+/* Katalog: carousel model berwarna sebagai tampilan utama (daftar poster memanjang dihapus 30 Des 2026) */
+.cf-dots { flex-wrap: wrap; row-gap: 0.45rem; padding: 0 0.5rem; }
+.cf-cta .cf-sales { flex: 1 1 140px; justify-content: center; text-align: center; }
+/* HP: carousel + pilihan warna + panel info muat dalam satu layar 390x844 */
+@media (max-width: 699px) {
+  #katalog .section-lead { margin-bottom: 0.6rem; }
+  #katalog .gal-tabs { margin-bottom: 0.6rem; }
+  .cf { padding: 0.6rem 0.5rem 0.8rem; }
+  .cf-stage { height: 236px; }
+  .cf-card { width: 172px; }
+  .cf-controls { margin-top: 0.2rem; }
+  .cf-btn { height: 2.4rem; min-width: 2.4rem; }
+  .cf-dots { margin-top: 0.5rem; }
+  .cf-detail { display: flex; flex-direction: column; align-items: stretch; margin-top: 0.7rem; padding: 0.8rem 0.85rem 0.9rem; }
+  .cf-detail .cf-colors { order: -1; margin: 0 0 0.55rem; }
+  .cf-detail h3 { margin: 0.4rem 0 0.3rem; }
+}

@@ -51,11 +51,10 @@
     battery: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="14" height="9" rx="1.5"/><path d="M18 11h2v3h-2M7 11v3M10 11v3"/></svg>'
   };
 
-  var grid = document.getElementById("poster-grid");
   var cf = document.getElementById("coverflow");
   var stage = document.getElementById("cf-stage");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".gal-tab"));
-  if (!grid || !cf || !stage || !tabs.length) return;
+  if (!cf || !stage || !tabs.length) return;
 
   var panel = document.getElementById("gal-panel");
   var dots = document.getElementById("cf-dots");
@@ -79,44 +78,7 @@
   function imgOf(m) { return IMG + (currentImg[m.id] || m.img) + ".jpg"; }
   function statusOf(m) { return m.brand === "vinfast" ? "TERSEDIA DI HF AUTOBIKE" : "READY STOCK"; }
 
-  /* ---------- Poster grid (Semua Unit) ---------- */
   var VIDEO_FOR = { "n3": "alva-n3", "gt80": "yadea-gt80" };
-  MODELS.forEach(function (m) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "poster";
-    btn.setAttribute("data-id", m.id);
-    btn.setAttribute("aria-label", m.name + ", " + m.brandLabel + ", OTR " + rp(m.otr) + ". Buka di tab " + m.brandLabel);
-    btn.innerHTML =
-      '<img src="' + imgOf(m) + '" alt="' + m.name + '" width="720" height="960" loading="lazy" decoding="async">' +
-      '<span class="poster-tag">' + m.brandLabel + '</span>' +
-      '<span class="poster-info">' +
-        '<span class="poster-brand">' + m.brandLabel + '</span>' +
-        '<span class="poster-name">' + m.name + '</span>' +
-        '<span class="poster-otr">OTR ' + rp(m.otr) + '</span>' +
-        (m.colors && m.colors.length > 1 ? '<span class="poster-colors" aria-label="Pilihan warna: ' + m.colors.map(function (c) { return c.label; }).join(", ") + '">' +
-          m.colors.map(function (c) { return '<i class="dot" style="background:' + c.dot + '" title="' + c.label + '"></i>'; }).join("") +
-          '<small>' + m.colors.length + ' warna</small></span>' : '') +
-      '</span>';
-    btn.addEventListener("click", function () { openBrand(m.brand, m.id, true); });
-    if (VIDEO_FOR[m.id]) {
-      var cell = document.createElement("div");
-      cell.className = "poster-cell";
-      cell.appendChild(btn);
-      var watch = document.createElement("button");
-      watch.type = "button";
-      watch.className = "poster-video-btn";
-      watch.setAttribute("data-video-model", VIDEO_FOR[m.id]);
-      watch.textContent = "▶ Tonton Video";
-      watch.addEventListener("click", function () {
-        if (window.HFVideoGallery) window.HFVideoGallery.show(VIDEO_FOR[m.id]);
-      });
-      cell.appendChild(watch);
-      grid.appendChild(cell);
-    } else {
-      grid.appendChild(btn);
-    }
-  });
 
   /* ---------- Tabs ---------- */
   function setTabs(key) {
@@ -138,21 +100,19 @@
 
   function showAll() {
     brand = "semua";
-    stopAuto();
     setTabs("semua");
-    cf.hidden = true;
-    grid.hidden = false;
-    // refresh poster images if color changed in carousel
-    MODELS.forEach(function (m) {
-      var img = grid.querySelector('[data-id="' + m.id + '"] img');
-      if (img && img.getAttribute("src") !== imgOf(m)) img.src = imgOf(m);
-    });
+    cf.hidden = false;
+    list = MODELS.slice();
+    active = 0;
+    buildStage();
+    layout(false);
+    updateDetail();
+    startAuto();
   }
 
   function openBrand(key, modelId, scroll) {
     brand = key;
     setTabs(key);
-    grid.hidden = true;
     cf.hidden = false;
     list = MODELS.filter(function (m) { return m.brand === key; });
     active = 0;

@@ -188,7 +188,7 @@
   <link rel="preload" href="assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-ev-lab.jpg" as="image">
-  <link rel="stylesheet" href="css/styles.css?v=20261229">
+  <link rel="stylesheet" href="css/styles.css?v=20261230">
   <!-- Structured data: FAQ Motor Listrik Purworejo & Kebumen -->
   <script type="application/ld+json">
   {
@@ -441,7 +441,7 @@
       <div class="wrap">
         <p class="eyebrow">UNIT SELECT</p>
         <h2 id="katalog-title">Katalog Motor Listrik</h2>
-        <p class="section-lead">13 tipe motor listrik ALVA, Yadea, Polytron, dan VinFast. Pilih merek untuk melihat unit dalam tampilan 3D, lalu tanyakan harga dan simulasi cicilan lewat WhatsApp.</p>
+        <p class="section-lead">13 tipe motor listrik ALVA, Yadea, Polytron, dan VinFast. Geser carousel untuk memilih model, ketuk pilihan warna untuk mengganti tampilannya, lalu tanyakan harga dan simulasi cicilan lewat WhatsApp.</p>
 
         <div class="gal-tabs" role="tablist" aria-label="Filter merek katalog">
           <button type="button" class="gal-tab is-on" role="tab" id="gal-tab-semua" aria-selected="true" aria-controls="gal-panel" data-gal="semua">Semua Unit</button>
@@ -452,9 +452,7 @@
         </div>
 
         <div id="gal-panel" role="tabpanel" aria-labelledby="gal-tab-semua">
-          <div class="poster-grid" id="poster-grid"></div>
-
-          <div class="cf" id="coverflow" hidden>
+          <div class="cf" id="coverflow">
             <div class="cf-ambient" aria-hidden="true">
               <div class="cf-amb" id="cf-amb-a"></div>
               <div class="cf-amb" id="cf-amb-b"></div>
@@ -491,6 +489,8 @@
                 <a class="btn btn-cyan" id="cf-wa" href="https://wa.me/6282225752556" target="_blank" rel="noopener noreferrer">Tanya WA</a>
                 <a class="btn btn-gold" id="cf-sim" href="#simulasi">Simulasi Kredit</a>
                 <button type="button" class="cf-video-btn" id="cf-video" hidden>▶ Tonton Video</button>
+                <button type="button" class="btn btn-gold bs-trigger cf-sales" data-branch-sales="purworejo" data-branch-source="katalog_detail" aria-haspopup="dialog">Sales Purworejo</button>
+                <button type="button" class="btn btn-gold bs-trigger cf-sales" data-branch-sales="kebumen" data-branch-source="katalog_detail" aria-haspopup="dialog">Sales Kebumen</button>
               </div>
             </article>
           </div>
@@ -1098,7 +1098,7 @@
 
   <script src="js/site.js?v=20261229"></script>
   <script src="js/pricelist.js?v=20261229"></script>
-  <script src="js/katalog.js?v=20261229"></script>
+  <script src="js/katalog.js?v=20261230"></script>
   <script src="js/branch-sales.js?v=20261228b"></script>
   <script src="js/video-gallery.js?v=20261228b"></script>
   <script src="js/berita.js?v=20261229"></script>
