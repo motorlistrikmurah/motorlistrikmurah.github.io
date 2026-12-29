@@ -71,6 +71,7 @@
   var cards = [];
   var playing = !reduceMotion;
   var timer = null;
+  var inView = !("IntersectionObserver" in window);
   var ambFront = ambA;
   var ambBack = ambB;
 
@@ -141,7 +142,8 @@
       c.innerHTML = '<img src="' + imgOf(m) + '" alt="' + m.name + '" width="720" height="960" draggable="false" decoding="async">';
       c.addEventListener("click", function () {
         if (dragMoved) return;
-        if (i !== active) { go(i); restartAuto(); }
+        pause();
+        if (i !== active) go(i);
       });
       stage.appendChild(c);
 
@@ -150,7 +152,7 @@
       d.className = "cf-dot";
       d.setAttribute("role", "tab");
       d.setAttribute("aria-label", m.name);
-      d.addEventListener("click", function () { go(i); restartAuto(); });
+      d.addEventListener("click", function () { pause(); go(i); });
       dots.appendChild(d);
       return c;
     });
@@ -180,7 +182,8 @@
         z = 20 - ad;
       }
       if (list.length <= 3 && ad > 1) op = 0;
-      c.style.transition = animate === false || reduceMotion ? "none" : "";
+      c.style.transition = animate === false || reduceMotion ? "none" :
+        (animate === "auto" ? "transform 1.3s cubic-bezier(0.37, 0, 0.22, 1), opacity 1.3s ease, box-shadow 0.4s, border-color 0.4s" : "");
       c.style.transform = "translate(-50%, -50%) translateX(" + tx.toFixed(1) + "px) translateZ(" + (d === 0 ? 60 : -80) + "px) rotateY(" + ry + "deg) scale(" + sc + ")";
       c.style.opacity = String(op);
       c.style.zIndex = String(z);
@@ -188,7 +191,7 @@
       c.classList.toggle("is-center", d === 0);
       c.setAttribute("aria-hidden", d === 0 ? "false" : "true");
       c.tabIndex = d === 0 ? 0 : -1;
-      c.setAttribute("aria-label", list[i].name + (d === 0 ? " (sedang ditampilkan)" : ", tampilkan"));
+      c.setAttribute("aria-label", list[i].name + (d === 0 ? (playing ? " (sedang ditampilkan), ketuk untuk berhenti dan pilih warna" : " (sedang ditampilkan)") : ", tampilkan"));
     });
     Array.prototype.forEach.call(dots.children, function (d, i) {
       d.classList.toggle("is-on", i === active);
@@ -212,6 +215,11 @@
     updateDetail();
   }
   function next() { go(active + 1); }
+  function autoNext() {
+    active = (active + 1) % list.length;
+    layout("auto");
+    updateDetail();
+  }
   function prev() { go(active - 1); }
 
   /* ---------- Detail panel ---------- */
@@ -223,6 +231,8 @@
   var elColors = document.getElementById("cf-colors");
   var elSwatches = document.getElementById("cf-swatches");
   var elColorLabel = document.getElementById("cf-color-label");
+  var elColorHint = document.getElementById("cf-color-hint");
+  var elDetail = document.getElementById("cf-detail");
   var elNote = document.getElementById("cf-note");
   var elWa = document.getElementById("cf-wa");
   var elSim = document.getElementById("cf-sim");
@@ -275,6 +285,7 @@
         b.innerHTML = '<i class="dot" style="background:' + c.dot + '"></i>' + c.label;
         if (c.img === cur) elColorLabel.textContent = c.label;
         b.addEventListener("click", function () {
+          if (playing) return;
           currentImg[m.id] = c.img;
           var card = cards[active];
           if (card) card.querySelector("img").src = imgOf(m);
@@ -286,7 +297,18 @@
     } else {
       elColors.hidden = true;
     }
+    syncColors();
     setAmbient(imgOf(m));
+  }
+
+  function syncColors() {
+    elColors.classList.toggle("is-locked", playing);
+    elColorHint.hidden = !playing;
+    Array.prototype.forEach.call(elSwatches.querySelectorAll(".swatch"), function (b) {
+      b.disabled = playing;
+    });
+    cf.classList.toggle("is-autoplaying", playing);
+    elDetail.setAttribute("aria-live", playing ? "off" : "polite");
   }
 
   elSim.addEventListener("click", function (e) {
@@ -309,72 +331,112 @@
   /* ---------- Autoplay ---------- */
   function startAuto() {
     stopAuto();
-    if (!playing || cf.hidden || list.length < 2) return;
-    timer = setInterval(next, 3800);
+    if (!playing || !inView || document.hidden || dragging || cf.hidden || list.length < 2) return;
+    timer = setInterval(autoNext, 4000);
   }
   function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
-  function restartAuto() { if (playing) startAuto(); }
   function syncToggle() {
     toggle.classList.toggle("is-paused", !playing);
     toggle.setAttribute("aria-pressed", String(!playing));
+    toggle.setAttribute("aria-label", playing ? "Pause carousel dan pilih warna" : "Play carousel otomatis");
     toggleLabel.textContent = playing ? "Pause" : "Play";
+    syncColors();
+    cards.forEach(function (c, i) {
+      if (i === active) {
+        c.setAttribute("aria-label", list[i].name + (playing ? " (sedang ditampilkan), ketuk untuk berhenti dan pilih warna" : " (sedang ditampilkan)"));
+      }
+    });
+  }
+  function pause() {
+    playing = false;
+    stopAuto();
+    syncToggle();
   }
   toggle.addEventListener("click", function () {
     playing = !playing;
     syncToggle();
     if (playing) startAuto(); else stopAuto();
   });
-  syncToggle();
 
-  document.getElementById("cf-next").addEventListener("click", function () { next(); restartAuto(); });
-  document.getElementById("cf-prev").addEventListener("click", function () { prev(); restartAuto(); });
+  document.getElementById("cf-next").addEventListener("click", function () { pause(); next(); });
+  document.getElementById("cf-prev").addEventListener("click", function () { pause(); prev(); });
 
   stage.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") { next(); restartAuto(); e.preventDefault(); }
-    if (e.key === "ArrowLeft") { prev(); restartAuto(); e.preventDefault(); }
+    if (e.key === "ArrowRight") { pause(); next(); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { pause(); prev(); e.preventDefault(); }
   });
 
-  // pause while pointer is over the stage (desktop)
-  stage.addEventListener("mouseenter", stopAuto);
-  stage.addEventListener("mouseleave", function () { if (playing) startAuto(); });
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stopAuto(); else if (playing) startAuto();
+    if (document.hidden) stopAuto(); else if (!timer) startAuto();
   });
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      var entry = entries[entries.length - 1];
+      var visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      if (visible === inView) return;
+      inView = visible;
+      if (!visible) stopAuto();
+      else if (playing && !timer) startAuto();
+    }, { threshold: 0 });
+    observer.observe(document.getElementById("katalog") || cf);
+  }
+
+  var motionQuery = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motionQuery && motionQuery.addEventListener) {
+    motionQuery.addEventListener("change", function (e) {
+      reduceMotion = e.matches;
+      if (reduceMotion) pause();
+    });
+  }
 
   /* ---------- Drag / swipe ---------- */
   var dragX = 0, dragY = 0, dragging = false, dragMoved = false, pointerId = null;
   stage.addEventListener("pointerdown", function (e) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (dragging) return;
     dragging = true; dragMoved = false; dragX = e.clientX; dragY = e.clientY; pointerId = e.pointerId;
     stopAuto();
   });
   stage.addEventListener("pointermove", function (e) {
-    if (!dragging) return;
+    if (!dragging || e.pointerId !== pointerId) return;
     var dx = e.clientX - dragX, dy = e.clientY - dragY;
     if (!dragMoved && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
       dragMoved = true;
+      pause();
       try { stage.setPointerCapture(pointerId); } catch (err) {}
       stage.classList.add("is-dragging");
     }
   });
   function endDrag(e) {
-    if (!dragging) return;
+    if (!dragging || e.pointerId !== pointerId) return;
     dragging = false;
     stage.classList.remove("is-dragging");
     var dx = e.clientX - dragX;
     if (dragMoved) {
+      pause();
       if (dx < -40) next(); else if (dx > 40) prev();
       setTimeout(function () { dragMoved = false; }, 60);
     }
     if (playing) startAuto();
   }
-  stage.addEventListener("pointerup", endDrag);
-  stage.addEventListener("pointercancel", function () { dragging = false; stage.classList.remove("is-dragging"); if (playing) startAuto(); });
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", function (e) {
+    if (!dragging || e.pointerId !== pointerId) return;
+    dragging = false;
+    stage.classList.remove("is-dragging");
+    if (dragMoved) {
+      pause();
+      setTimeout(function () { dragMoved = false; }, 60);
+    }
+    if (playing) startAuto();
+  });
   stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
   window.addEventListener("resize", function () { if (!cf.hidden) layout(false); });
 
   showAll();
+  syncToggle();
 })();
 
   (function () {

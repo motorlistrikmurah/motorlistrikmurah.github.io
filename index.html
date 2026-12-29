@@ -188,7 +188,7 @@
   <link rel="preload" href="assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-ev-lab.jpg" as="image">
-  <link rel="stylesheet" href="css/styles.css?v=20261230">
+  <link rel="stylesheet" href="css/styles.css?v=20261230b">
   <!-- Structured data: FAQ Motor Listrik Purworejo & Kebumen -->
   <script type="application/ld+json">
   {
@@ -441,7 +441,7 @@
       <div class="wrap">
         <p class="eyebrow">UNIT SELECT</p>
         <h2 id="katalog-title">Katalog Motor Listrik</h2>
-        <p class="section-lead">13 tipe motor listrik ALVA, Yadea, Polytron, dan VinFast. Geser carousel untuk memilih model, ketuk pilihan warna untuk mengganti tampilannya, lalu tanyakan harga dan simulasi cicilan lewat WhatsApp.</p>
+        <p class="section-lead">13 tipe motor listrik ALVA, Yadea, Polytron, dan VinFast. Carousel berganti model secara otomatis. Ketuk gambar motor atau tombol Pause untuk berhenti dan memilih warna, lalu tanyakan harga dan simulasi cicilan lewat WhatsApp.</p>
 
         <div class="gal-tabs" role="tablist" aria-label="Filter merek katalog">
           <button type="button" class="gal-tab is-on" role="tab" id="gal-tab-semua" aria-selected="true" aria-controls="gal-panel" data-gal="semua">Semua Unit</button>
@@ -474,7 +474,8 @@
               <p class="cf-price"><span>OTR Purworejo &amp; Kebumen</span><strong id="cf-otr">Rp 18.750.000</strong></p>
               <div class="cf-colors" id="cf-colors" hidden>
                 <p class="color-now">Warna: <strong id="cf-color-label"></strong></p>
-                <div class="swatches" id="cf-swatches" role="group" aria-label="Pilihan warna"></div>
+                <p class="cf-color-hint" id="cf-color-hint">Ketuk motor atau Pause untuk pilih warna</p>
+                <div class="swatches" id="cf-swatches" role="group" aria-label="Pilihan warna" aria-describedby="cf-color-hint"></div>
               </div>
               <div class="spec-badges cf-specs" id="cf-specs"></div>
               <div class="cf-note vf-info vf-info-inline" id="cf-note" hidden>
@@ -1098,7 +1099,7 @@
 
   <script src="js/site.js?v=20261229"></script>
   <script src="js/pricelist.js?v=20261229"></script>
-  <script src="js/katalog.js?v=20261230"></script>
+  <script src="js/katalog.js?v=20261230b"></script>
   <script src="js/branch-sales.js?v=20261228b"></script>
   <script src="js/video-gallery.js?v=20261228b"></script>
   <script src="js/berita.js?v=20261229"></script>

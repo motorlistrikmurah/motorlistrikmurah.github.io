@@ -2790,3 +2790,19 @@ aside.vf-info.seo-indent-box { display: grid; gap: 1rem; }
   .cf-detail .cf-colors { order: -1; margin: 0 0 0.55rem; }
   .cf-detail h3 { margin: 0.4rem 0 0.3rem; }
 }
+
+/* Carousel otomatis: warna aktif setelah pengguna menjeda */
+.cf.is-autoplaying .cf-card.is-center { cursor: pointer; }
+.cf-color-hint { margin: 0.25rem 0 0; color: var(--gold-2); font-size: 0.76rem; line-height: 1.35; }
+.cf-color-hint[hidden] { display: none; }
+#cf-swatches .swatch:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+/* HP: sisakan ruang di bawah tombol agar tidak tertutup Chat WA melayang */
+@media (max-width: 699px) {
+  #katalog .cf-detail { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  #katalog .cf-detail .cf-specs { order: 1; margin-top: 0.9rem; }
+  #katalog .cf-stage { height: 220px; }
+  #katalog .cf-card { width: 160px; }
+  #katalog .cf-colors .swatches { margin: 0.4rem 0 0; }
+  #katalog .cf-detail .cf-cta { margin-top: 0.7rem; }
+}
