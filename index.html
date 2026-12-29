@@ -188,7 +188,7 @@
   <link rel="preload" href="assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-ev-lab.jpg" as="image">
-  <link rel="stylesheet" href="css/styles.css?v=20261230b">
+  <link rel="stylesheet" href="css/styles.css?v=20261230c">
   <!-- Structured data: FAQ Motor Listrik Purworejo & Kebumen -->
   <script type="application/ld+json">
   {
@@ -272,7 +272,21 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav class="menu" id="menu" aria-label="Utama">
         <a href="#promo">Promo</a>
-        <a href="#katalog">Katalog</a>
+        <div class="nav-dd">
+          <a href="#katalog">Katalog</a>
+          <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-katalog" aria-label="Submenu Katalog"></button>
+          <div class="nav-dd-panel" id="dd-katalog">
+            <a href="#katalog" data-gal-jump="semua">Semua Unit</a>
+            <a href="#katalog" data-gal-jump="alva">ALVA</a>
+            <a href="#katalog" data-gal-jump="yadea">Yadea</a>
+            <a href="#katalog" data-gal-jump="polytron">Polytron</a>
+            <a href="#katalog" data-gal-jump="vinfast">VinFast</a>
+            <a class="nav-dd-sep" href="harga-alva-purworejo-kebumen.html">Harga ALVA</a>
+            <a href="harga-yadea-purworejo-kebumen.html">Harga Yadea</a>
+            <a href="harga-polytron-purworejo-kebumen.html">Harga Polytron</a>
+            <a href="harga-vinfast-purworejo-kebumen.html">Harga VinFast</a>
+          </div>
+        </div>
         <a href="#pricelist">Pricelist/Simulasi</a>
         <a href="#hemat">Hemat Biaya</a>
         <a href="#telemetri">Telemetri</a>
@@ -1098,6 +1112,7 @@
   </div>
 
   <script src="js/site.js?v=20261229"></script>
+  <script src="js/effects.js?v=20261230c" defer></script>
   <script src="js/pricelist.js?v=20261229"></script>
   <script src="js/katalog.js?v=20261230b"></script>
   <script src="js/branch-sales.js?v=20261228b"></script>

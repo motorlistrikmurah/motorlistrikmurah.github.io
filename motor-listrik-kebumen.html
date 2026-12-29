@@ -120,7 +120,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261230b">
+  <link rel="stylesheet" href="css/styles.css?v=20261230c">
 </head>
 <body class="seo-page">
   <div class="hud-bg" aria-hidden="true">
@@ -136,7 +136,19 @@
     <div class="bar">
       <a class="brand" href="https://motorlistrikmurah.github.io/" aria-label="HF Autobike – Beranda"><img src="assets/img/logo-hf-autobike.png" alt="HF Autobike Purworejo &amp; Kebumen" class="brand-logo-img" width="940" height="517" decoding="async"></a>
       <nav class="menu" id="menu" aria-label="Utama">
-        <a href="https://motorlistrikmurah.github.io/#katalog">Katalog Utama</a>
+        <div class="nav-dd">
+          <a href="https://motorlistrikmurah.github.io/#katalog">Katalog Utama</a>
+          <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-katalog" aria-label="Submenu Katalog"></button>
+          <div class="nav-dd-panel" id="dd-katalog">
+            <a href="https://motorlistrikmurah.github.io/#katalog">Semua Unit</a>
+            <a href="harga-alva-purworejo-kebumen.html">ALVA</a>
+            <a href="harga-yadea-purworejo-kebumen.html">Yadea</a>
+            <a href="harga-polytron-purworejo-kebumen.html">Polytron</a>
+            <a href="harga-vinfast-purworejo-kebumen.html">VinFast</a>
+            <a class="nav-dd-sep" href="motor-listrik-purworejo.html">Motor Listrik Purworejo</a>
+            <a href="motor-listrik-kebumen.html">Motor Listrik Kebumen</a>
+          </div>
+        </div>
         <a href="https://motorlistrikmurah.github.io/#simulasi">Simulasi Kredit</a>
         <a href="https://motorlistrikmurah.github.io/#faq">FAQ</a>
         <a href="https://motorlistrikmurah.github.io/#cabang">Cabang</a>
@@ -378,6 +390,7 @@
     </div>
   </footer>
   <script src="js/branch-sales.js?v=20261228b"></script>
+  <script src="js/effects.js?v=20261230c" defer></script>
   <script>
   (function () {
     var loc = "seo_" + (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
