@@ -77,8 +77,8 @@
   var ambBack = ambB;
 
   function rp(n) { return "Rp " + Number(n).toLocaleString("id-ID"); }
-  function imgOf(m) { return IMG + (currentImg[m.id] || m.img) + ".jpg"; }
-  function statusOf(m) { return m.brand === "vinfast" ? "TERSEDIA DI HF AUTOBIKE" : "READY STOCK"; }
+  function imgOf(m) { return IMG + (currentImg[m.id] || m.img) + ".webp"; }
+  function statusOf(m) { return m.brand === "vinfast" ? "TERSEDIA DI HF AUTOBIKE" : "STOK TERSEDIA"; }
 
   var VIDEO_FOR = { "n3": "alva-n3", "gt80": "yadea-gt80" };
 
@@ -140,7 +140,7 @@
       c.type = "button";
       c.className = "cf-card";
       c.setAttribute("data-i", String(i));
-      c.innerHTML = '<img src="' + imgOf(m) + '" alt="' + m.name + '" width="720" height="960" draggable="false" decoding="async">';
+      c.innerHTML = '<img src="' + imgOf(m) + '" alt="' + m.name + '" width="720" height="960" draggable="false" decoding="async" loading="lazy">';
       c.addEventListener("click", function () {
         if (dragMoved) return;
         pause();
@@ -200,7 +200,10 @@
     });
   }
 
+  var pendingAmb = null;
   function setAmbient(src) {
+    if (!inView) { pendingAmb = src; return; }
+    pendingAmb = null;
     var url = 'url("' + src + '")';
     if (ambFront.style.backgroundImage === url) return;
     ambBack.style.backgroundImage = url;
@@ -253,7 +256,7 @@
     var priceLabel = document.getElementById("cf-price-label");
     if (priceLabel) priceLabel.textContent = SHOW_PRICES ? "OTR Purworejo & Kebumen" : "Purworejo & Kebumen";
     elSpecs.innerHTML =
-      badge("speed", m.speed, "Top Speed") +
+      badge("speed", m.speed, "Kecepatan") +
       badge("range", m.range, "Jarak Tempuh") +
       badge("power", m.power, "Daya Motor") +
       badge("battery", m.battery, "Baterai");
@@ -355,8 +358,8 @@
   function syncToggle() {
     toggle.classList.toggle("is-paused", !playing);
     toggle.setAttribute("aria-pressed", String(!playing));
-    toggle.setAttribute("aria-label", playing ? "Pause carousel dan pilih warna" : "Play carousel otomatis");
-    toggleLabel.textContent = playing ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", playing ? "Jeda carousel dan pilih warna" : "Putar carousel otomatis");
+    toggleLabel.textContent = playing ? "Jeda" : "Putar";
     syncColors();
     cards.forEach(function (c, i) {
       if (i === active) {
@@ -393,6 +396,7 @@
       var visible = entry.isIntersecting && entry.intersectionRatio > 0;
       if (visible === inView) return;
       inView = visible;
+      if (visible && pendingAmb) setAmbient(pendingAmb);
       if (!visible) stopAuto();
       else if (playing && !timer) startAuto();
     }, { threshold: 0 });

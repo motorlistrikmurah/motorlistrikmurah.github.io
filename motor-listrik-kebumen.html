@@ -1,13 +1,26 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNM7L73V5X"></script>
+  <!-- Google tag (gtag.js) — dilewati saat uji lokal (localhost / 127.0.0.1) atau ?notrack -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WNM7L73V5X');
+    (function () {
+      var h = location.hostname;
+      var local = h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]' || h === '' || /\.local$/.test(h);
+      var notrack = /[?&]notrack(=|&|$)/.test(location.search);
+      window.hfNoTrack = local || notrack;
+      if (window.hfNoTrack) {
+        window['ga-disable-G-WNM7L73V5X'] = true;
+        return;
+      }
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WNM7L73V5X';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-WNM7L73V5X');
+    })();
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -111,7 +124,8 @@
     "https://www.instagram.com/nayyaramotorlistrikpremium/",
     "https://www.tiktok.com/@rian.friends.moto",
     "https://t.me/hfmotorlistrikpremium"
-  ]
+  ],
+  "description": "Jam buka: Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB."
 }
   </script>
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -119,7 +133,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20270101">
+  <link rel="stylesheet" href="css/styles.css?v=20270102">
 </head>
 <body class="seo-page">
   <div class="hud-bg" aria-hidden="true">
@@ -133,7 +147,7 @@
 
   <header class="top">
     <div class="bar">
-      <a class="brand" href="https://motorlistrikmurah.github.io/" aria-label="HF Autobike – Beranda"><img src="assets/img/logo-hf-autobike.png" alt="HF Autobike Purworejo &amp; Kebumen" class="brand-logo-img" width="940" height="517" decoding="async"></a>
+      <a class="brand" href="https://motorlistrikmurah.github.io/" aria-label="HF Autobike – Beranda"><picture><source type="image/webp" srcset="assets/img/logo-hf-autobike.webp"><img src="assets/img/logo-hf-autobike.png" alt="HF Autobike Purworejo &amp; Kebumen" class="brand-logo-img" width="940" height="517" decoding="async"></picture></a>
       <nav class="menu" id="menu" aria-label="Utama">
         <div class="nav-dd">
           <a href="https://motorlistrikmurah.github.io/#katalog">Katalog Utama</a>
@@ -176,7 +190,7 @@
           </div>
         </div>
         <figure class="hud seo-hero-visual">
-          <img src="assets/img/showroom-kebumen.jpg" alt="Showroom HF Autobike Kebumen, dealer motor listrik Kebumen di Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen" width="1400" height="1054"><figcaption>HF Autobike Kebumen</figcaption>
+          <picture><source type="image/webp" srcset="assets/img/showroom-kebumen-900.webp 900w, assets/img/showroom-kebumen.webp 1400w" sizes="(max-width: 760px) 92vw, 600px"><img src="assets/img/showroom-kebumen.jpg" alt="Showroom HF Autobike Kebumen, dealer motor listrik Kebumen di Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen" width="1400" height="1054" fetchpriority="high" decoding="async"></picture><figcaption>HF Autobike Kebumen</figcaption>
         </figure>
       </div>
     </section>
@@ -184,7 +198,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 01</span><b>// LOKASI</b></p>
+      <p class="hud-div-label"><b>LOKASI</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -198,7 +212,7 @@
             <p class="mod-k">ALAMAT</p>
             <address>Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen</address>
             <p class="mod-k seo-mt">JAM OPERASIONAL</p>
-            <p>Senin–Sabtu 08.30–16.30 WIB<br>Minggu &amp; Hari Libur 10.00–15.00 WIB</p>
+            <p>Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB</p>
             <p class="mod-k seo-mt">WHATSAPP</p>
             <p><a href="https://wa.me/6282225752556" class="seo-wa" target="_blank" rel="noopener noreferrer" data-model="" data-brand="">0822-2575-2556</a></p>
             <div class="seo-branch-cta">
@@ -211,7 +225,7 @@
             <p class="mod-k">CABANG PURWOREJO</p>
             <h3>HF Autobike Purworejo</h3>
             <address>Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse</address>
-            <p>Senin–Sabtu 08.30–16.30 WIB · Minggu &amp; Hari Libur 10.00–15.00 WIB</p>
+            <p>Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB</p>
             <a class="btn btn-gold" href="motor-listrik-purworejo.html">Lihat Dealer Motor Listrik Purworejo</a>
           </article>
         </div>
@@ -221,7 +235,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 02</span><b>// HARGA OTR</b></p>
+      <p class="hud-div-label"><b>HARGA OTR</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -270,7 +284,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 03</span><b>// LAYANAN</b></p>
+      <p class="hud-div-label"><b>LAYANAN</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -317,7 +331,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 04</span><b>// FAQ</b></p>
+      <p class="hud-div-label"><b>FAQ</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -329,7 +343,7 @@
         <div class="faq-list">
           <details class="hud faq-item">
             <summary><span class="faq-no">01</span><span class="faq-q">Di mana alamat dealer motor listrik HF Autobike Kebumen?</span><span class="faq-ico" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p>HF Autobike Kebumen berada di Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen. Jam operasional Senin–Sabtu 08.30–16.30 WIB, Minggu &amp; Hari Libur 10.00–15.00 WIB.</p></div>
+            <div class="faq-a"><p>HF Autobike Kebumen berada di Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen. Jam operasional Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB.</p></div>
           </details>
           <details class="hud faq-item">
             <summary><span class="faq-no">02</span><span class="faq-q">Merek motor listrik apa saja yang dijual di HF Autobike Kebumen?</span><span class="faq-ico" aria-hidden="true"></span></summary>
@@ -354,7 +368,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 05</span><b>// KONTAK</b></p>
+      <p class="hud-div-label"><b>KONTAK</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -381,7 +395,7 @@
 
   <footer class="foot">
     <div class="wrap">
-      <a class="foot-logo" href="https://motorlistrikmurah.github.io/" aria-label="HF Autobike – Beranda"><img src="assets/img/logo-hf-autobike.png" alt="Logo HF Autobike" class="foot-logo-img" width="940" height="517" loading="lazy" decoding="async"></a>
+      <a class="foot-logo" href="https://motorlistrikmurah.github.io/" aria-label="HF Autobike – Beranda"><picture><source type="image/webp" srcset="assets/img/logo-hf-autobike.webp"><img src="assets/img/logo-hf-autobike.png" alt="Logo HF Autobike" class="foot-logo-img" width="940" height="517" loading="lazy" decoding="async"></picture></a>
       <p>HF AUTOBIKE · Purworejo dan Kebumen · WA <a href="https://wa.me/6282225752556" target="_blank" rel="noopener noreferrer" class="seo-wa" data-model="" data-brand="">0822-2575-2556</a></p>
       <p class="foot-social">
         <a href="https://www.facebook.com/61591651851230" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -389,11 +403,11 @@
         <a href="https://www.tiktok.com/@rian.friends.moto" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a href="https://t.me/hfmotorlistrikpremium" target="_blank" rel="noopener noreferrer">Telegram</a>
       </p>
-      <p>© 2026 HF Autobike</p>
+      <p>© 2027 HF Autobike · PT. HBB Prima Utama</p>
     </div>
   </footer>
-  <script src="js/branch-sales.js?v=20270101"></script>
-  <script src="js/effects.js?v=20270101" defer></script>
+  <script src="js/branch-sales.js?v=20270102"></script>
+  <script src="js/effects.js?v=20270102" defer></script>
   <script>
   (function () {
     var loc = "seo_" + (location.pathname.split("/").pop() || "").replace(/\.html$/, "");

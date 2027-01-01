@@ -1,13 +1,26 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNM7L73V5X"></script>
+  <!-- Google tag (gtag.js) — dilewati saat uji lokal (localhost / 127.0.0.1) atau ?notrack -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WNM7L73V5X');
+    (function () {
+      var h = location.hostname;
+      var local = h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]' || h === '' || /\.local$/.test(h);
+      var notrack = /[?&]notrack(=|&|$)/.test(location.search);
+      window.hfNoTrack = local || notrack;
+      if (window.hfNoTrack) {
+        window['ga-disable-G-WNM7L73V5X'] = true;
+        return;
+      }
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WNM7L73V5X';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-WNM7L73V5X');
+    })();
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,158 +50,160 @@
 
   <!-- Structured data: HF Autobike (2 cabang) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://motorlistrikmurah.github.io/#organization",
-        "name": "HF Autobike",
-        "url": "https://motorlistrikmurah.github.io/",
-        "logo": "https://motorlistrikmurah.github.io/assets/img/logo-hf-autobike.png",
-        "telephone": "+62-822-2575-2556",
-        "brand": [
-          {
-            "@type": "Brand",
-            "name": "ALVA"
-          },
-          {
-            "@type": "Brand",
-            "name": "Yadea"
-          },
-          {
-            "@type": "Brand",
-            "name": "Polytron"
-          },
-          {
-            "@type": "Brand",
-            "name": "VinFast"
-          }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/61591651851230",
-          "https://www.instagram.com/nayyaramotorlistrikpremium/",
-          "https://www.tiktok.com/@rian.friends.moto",
-          "https://t.me/hfmotorlistrikpremium"
-        ]
-      },
-      {
-        "@type": "MotorcycleDealer",
-        "@id": "https://motorlistrikmurah.github.io/#purworejo",
-        "name": "HF Autobike Purworejo",
-        "url": "https://motorlistrikmurah.github.io/#cabang",
-        "image": "https://motorlistrikmurah.github.io/assets/img/showroom-purworejo.jpg",
-        "telephone": "+62-822-2575-2556",
-        "parentOrganization": {
-          "@id": "https://motorlistrikmurah.github.io/#organization"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://motorlistrikmurah.github.io/#organization",
+      "name": "HF Autobike",
+      "url": "https://motorlistrikmurah.github.io/",
+      "logo": "https://motorlistrikmurah.github.io/assets/img/logo-hf-autobike.png",
+      "telephone": "+62-822-2575-2556",
+      "brand": [
+        {
+          "@type": "Brand",
+          "name": "ALVA"
         },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse",
-          "addressLocality": "Purworejo",
-          "addressRegion": "Jawa Tengah",
-          "addressCountry": "ID"
+        {
+          "@type": "Brand",
+          "name": "Yadea"
         },
-        "areaServed": "Purworejo dan sekitarnya",
-        "brand": [
-          "ALVA",
-          "Yadea",
-          "Polytron",
-          "VinFast"
-        ],
-        "hasMap": "https://maps.app.goo.gl/D83drwfiUnGVkQhr6",
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday"
-            ],
-            "opens": "08:30",
-            "closes": "16:30"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Sunday"
-            ],
-            "opens": "10:00",
-            "closes": "15:00"
-          }
-        ]
-      },
-      {
-        "@type": "MotorcycleDealer",
-        "@id": "https://motorlistrikmurah.github.io/#kebumen",
-        "name": "HF Autobike Kebumen",
-        "url": "https://motorlistrikmurah.github.io/#cabang",
-        "image": "https://motorlistrikmurah.github.io/assets/img/showroom-kebumen.jpg",
-        "telephone": "+62-822-2575-2556",
-        "parentOrganization": {
-          "@id": "https://motorlistrikmurah.github.io/#organization"
+        {
+          "@type": "Brand",
+          "name": "Polytron"
         },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen",
-          "addressLocality": "Kebumen",
-          "addressRegion": "Jawa Tengah",
-          "addressCountry": "ID"
-        },
-        "areaServed": "Kebumen dan sekitarnya",
-        "brand": [
-          "ALVA",
-          "Yadea",
-          "Polytron",
-          "VinFast"
-        ],
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday"
-            ],
-            "opens": "08:30",
-            "closes": "16:30"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Sunday"
-            ],
-            "opens": "10:00",
-            "closes": "15:00"
-          }
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://motorlistrikmurah.github.io/#website",
-        "url": "https://motorlistrikmurah.github.io/",
-        "name": "HF Autobike",
-        "inLanguage": "id-ID",
-        "publisher": {
-          "@id": "https://motorlistrikmurah.github.io/#organization"
+        {
+          "@type": "Brand",
+          "name": "VinFast"
         }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/61591651851230",
+        "https://www.instagram.com/nayyaramotorlistrikpremium/",
+        "https://www.tiktok.com/@rian.friends.moto",
+        "https://t.me/hfmotorlistrikpremium"
+      ]
+    },
+    {
+      "@type": "MotorcycleDealer",
+      "@id": "https://motorlistrikmurah.github.io/#purworejo",
+      "name": "HF Autobike Purworejo",
+      "url": "https://motorlistrikmurah.github.io/#cabang",
+      "image": "https://motorlistrikmurah.github.io/assets/img/showroom-purworejo.jpg",
+      "telephone": "+62-822-2575-2556",
+      "parentOrganization": {
+        "@id": "https://motorlistrikmurah.github.io/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse",
+        "addressLocality": "Purworejo",
+        "addressRegion": "Jawa Tengah",
+        "addressCountry": "ID"
+      },
+      "areaServed": "Purworejo dan sekitarnya",
+      "brand": [
+        "ALVA",
+        "Yadea",
+        "Polytron",
+        "VinFast"
+      ],
+      "hasMap": "https://maps.app.goo.gl/D83drwfiUnGVkQhr6",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "08:30",
+          "closes": "16:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Sunday"
+          ],
+          "opens": "10:00",
+          "closes": "15:00"
+        }
+      ],
+      "description": "Jam buka: Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB."
+    },
+    {
+      "@type": "MotorcycleDealer",
+      "@id": "https://motorlistrikmurah.github.io/#kebumen",
+      "name": "HF Autobike Kebumen",
+      "url": "https://motorlistrikmurah.github.io/#cabang",
+      "image": "https://motorlistrikmurah.github.io/assets/img/showroom-kebumen.jpg",
+      "telephone": "+62-822-2575-2556",
+      "parentOrganization": {
+        "@id": "https://motorlistrikmurah.github.io/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen",
+        "addressLocality": "Kebumen",
+        "addressRegion": "Jawa Tengah",
+        "addressCountry": "ID"
+      },
+      "areaServed": "Kebumen dan sekitarnya",
+      "brand": [
+        "ALVA",
+        "Yadea",
+        "Polytron",
+        "VinFast"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "08:30",
+          "closes": "16:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Sunday"
+          ],
+          "opens": "10:00",
+          "closes": "15:00"
+        }
+      ],
+      "description": "Jam buka: Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://motorlistrikmurah.github.io/#website",
+      "url": "https://motorlistrikmurah.github.io/",
+      "name": "HF Autobike",
+      "inLanguage": "id-ID",
+      "publisher": {
+        "@id": "https://motorlistrikmurah.github.io/#organization"
       }
-    ]
-  }
+    }
+  ]
+}
   </script>
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="assets/img/logo-hf-mark.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero-ev-lab.jpg" as="image">
-  <link rel="stylesheet" href="css/styles.css?v=20270101">
+  <link rel="preload" href="assets/img/hero-ev-lab-828.webp" as="image" type="image/webp" imagesrcset="assets/img/hero-ev-lab-828.webp 828w, assets/img/hero-ev-lab.webp 1280w" imagesizes="(max-width: 900px) 100vw, 640px" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css?v=20270102">
   <!-- Structured data: FAQ Motor Listrik Purworejo & Kebumen -->
   <script type="application/ld+json">
   {
@@ -241,7 +256,7 @@
         "name": "Di mana lokasi showroom HF Autobike Purworejo & Kebumen, dan jam bukanya?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "HF Autobike Purworejo: Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse. HF Autobike Kebumen: Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen. Jam operasional: Senin–Sabtu 08.30 – 16.30 WIB, Minggu & Hari Libur 10.00 – 15.00 WIB. WA: 0822-2575-2556."
+          "text": "HF Autobike Purworejo: Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse. HF Autobike Kebumen: Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen. Jam operasional: Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB. WA: 0822-2575-2556."
         }
       },
       {
@@ -268,7 +283,7 @@
 
   <header class="top">
     <div class="bar">
-      <a class="brand" href="#beranda" aria-label="HF Autobike – Beranda"><img src="assets/img/logo-hf-autobike.png" alt="HF Autobike Purworejo &amp; Kebumen" class="brand-logo-img" width="940" height="517" decoding="async"></a>
+      <a class="brand" href="#beranda" aria-label="HF Autobike – Beranda"><picture><source type="image/webp" srcset="assets/img/logo-hf-autobike.webp"><img src="assets/img/logo-hf-autobike.png" alt="HF Autobike Purworejo &amp; Kebumen" class="brand-logo-img" width="940" height="517" decoding="async"></picture></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav class="menu" id="menu" aria-label="Utama">
         <a href="#promo">Promo</a>
@@ -289,7 +304,7 @@
         </div>
         <a href="#pricelist">Tanya Harga</a>
         <a href="#hemat">Hemat Biaya</a>
-        <a href="#telemetri">Telemetri</a>
+        <a href="#telemetri">Keunggulan</a>
         <a href="#cabang">Cabang</a>
         <a href="#faq">FAQ</a>
         <a href="#kontak">Kontak</a>
@@ -303,16 +318,16 @@
       <div class="hero-copy">
         <p class="eyebrow">HF AUTOBIKE</p>
         <h1 id="hero-title">THE FUTURE IS ELECTRIC.</h1>
-        <p class="tagline">PUSATNYA MOTOR LISTRIK PREMIUM SE-KEDU RAYA</p>
-        <p class="hero-lead">Dealer motor listrik di Purworejo dan Kebumen. Pilih unit, lalu lanjutkan lewat WhatsApp.</p>
+        <p class="tagline">Dealer Motor Listrik Purworejo &amp; Kebumen</p>
+        <p class="hero-lead">Pusatnya motor listrik premium se-Kedu Raya. Pilih unit, lalu lanjutkan lewat WhatsApp.</p>
         <div class="hero-actions">
-          <a class="btn btn-cyan" href="#katalog">EXPLORE MOTORCYCLES</a>
-          <a class="btn btn-gold" href="https://wa.me/6282225752556">CONTACT OUR EXPERT</a>
+          <a class="btn btn-cyan" href="#katalog">Lihat Katalog</a>
+          <a class="btn btn-wa" href="https://wa.me/6282225752556" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
         </div>
       </div>
 
       <div class="hero-visual hud">
-        <img src="assets/img/hero-ev-lab.jpg" alt="Motor listrik hitam dan emas di laboratorium HF Autobike, dealer motor listrik premium Purworejo &amp; Kebumen" width="1280" height="720">
+        <picture><source type="image/webp" srcset="assets/img/hero-ev-lab-828.webp 828w, assets/img/hero-ev-lab.webp 1280w" sizes="(max-width: 900px) 100vw, 640px"><img src="assets/img/hero-ev-lab.jpg" alt="Motor listrik hitam dan emas di laboratorium HF Autobike, dealer motor listrik premium Purworejo &amp; Kebumen" width="1280" height="720" fetchpriority="high" decoding="async"></picture>
         <span class="scan" aria-hidden="true"></span>
         <span class="ring ring-a" aria-hidden="true"></span>
         <span class="ring ring-b" aria-hidden="true"></span>
@@ -327,31 +342,101 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 01</span><b>// KABAR TERKINI</b></p>
+      <p class="hud-div-label"><b>KATALOG UNIT</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
 
-    <section class="section news-section" id="berita" aria-labelledby="berita-title">
+    <section class="section" id="katalog" aria-labelledby="katalog-title">
       <div class="wrap">
-        <div class="news-head">
-          <div>
-            <p class="eyebrow">BERITA MOTOR LISTRIK &amp; BBM</p>
-            <h2 id="berita-title">Kabar Terkini Motor Listrik &amp; BBM</h2>
-          </div>
-          <p class="news-updated" id="news-updated">Diperbarui: 29 Des 2026</p>
+        <p class="eyebrow">PILIH UNIT</p>
+        <h2 id="katalog-title">Katalog Motor Listrik</h2>
+        <p class="section-lead">13 tipe motor listrik ALVA, Yadea, Polytron, dan VinFast. Carousel berganti model secara otomatis. Ketuk gambar motor atau tombol Jeda untuk berhenti dan memilih warna, lalu tanyakan harga dan simulasi cicilan lewat WhatsApp.</p>
+
+        <div class="gal-tabs" role="tablist" aria-label="Filter merek katalog">
+          <button type="button" class="gal-tab is-on" role="tab" id="gal-tab-semua" aria-selected="true" aria-controls="gal-panel" data-gal="semua">Semua Unit</button>
+          <button type="button" class="gal-tab" role="tab" id="gal-tab-alva" aria-selected="false" aria-controls="gal-panel" data-gal="alva">ALVA</button>
+          <button type="button" class="gal-tab" role="tab" id="gal-tab-yadea" aria-selected="false" aria-controls="gal-panel" data-gal="yadea">Yadea</button>
+          <button type="button" class="gal-tab" role="tab" id="gal-tab-polytron" aria-selected="false" aria-controls="gal-panel" data-gal="polytron">Polytron</button>
+          <button type="button" class="gal-tab" role="tab" id="gal-tab-vinfast" aria-selected="false" aria-controls="gal-panel" data-gal="vinfast">VinFast</button>
         </div>
-        <p class="section-lead">Ringkasan berita terbaru dari media nasional. Ketuk "Baca selengkapnya" untuk membuka artikel aslinya.</p>
-        <div class="news-track" id="news-track" tabindex="0" aria-label="Kartu berita, geser ke samping"></div>
-        <p class="news-hint">Geser kartu ke samping untuk melihat berita lainnya.</p>
-        <p class="news-cta"><a href="#katalog">Hemat dari kenaikan BBM? Cek katalog motor listrik kami <span aria-hidden="true">&rarr;</span></a></p>
+
+        <div id="gal-panel" role="tabpanel" aria-labelledby="gal-tab-semua">
+          <div class="cf" id="coverflow">
+            <div class="cf-ambient" aria-hidden="true">
+              <div class="cf-amb" id="cf-amb-a"></div>
+              <div class="cf-amb" id="cf-amb-b"></div>
+            </div>
+            <div class="cf-stage" id="cf-stage" aria-roledescription="carousel" aria-label="Unit motor per merek"></div>
+            <div class="cf-controls">
+              <button type="button" class="cf-btn" id="cf-prev" aria-label="Unit sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="cf-btn cf-toggle" id="cf-toggle" aria-pressed="false"><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span id="cf-toggle-label">Jeda</span></button>
+              <button type="button" class="cf-btn" id="cf-next" aria-label="Unit berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="cf-dots" id="cf-dots" role="tablist" aria-label="Pilih unit"></div>
+
+            <article class="hud cf-detail" id="cf-detail" aria-live="polite">
+              <div class="cf-detail-head">
+                <span class="cf-brand" id="cf-brand">ALVA</span>
+                <span class="cf-status" id="cf-status">STOK TERSEDIA</span>
+              </div>
+              <h3 id="cf-name">ALVA N3 Next Gen</h3>
+              <p class="cf-price"><span id="cf-price-label">Purworejo &amp; Kebumen</span><strong id="cf-otr">Harga: hubungi sales</strong></p>
+              <div class="cf-colors" id="cf-colors" hidden>
+                <p class="color-now">Warna: <strong id="cf-color-label"></strong></p>
+                <p class="cf-color-hint" id="cf-color-hint">Ketuk motor atau Jeda untuk pilih warna</p>
+                <div class="swatches" id="cf-swatches" role="group" aria-label="Pilihan warna" aria-describedby="cf-color-hint"></div>
+              </div>
+              <div class="spec-badges cf-specs" id="cf-specs"></div>
+              <div class="cf-note vf-info vf-info-inline" id="cf-note" hidden>
+                <p class="mod-k">KETERANGAN KHUSUS VINFAST</p>
+                <ol class="vf-info-list">
+                  <li>Fasilitas swap (tukar) baterai berlaku untuk pilihan sewa baterai, cukup Rp144 ribu per bulan sudah dapat 2 baterai.</li>
+                  <li>Saat mulai sewa ada deposit baterai Rp600 ribu, dan uangnya kembali utuh ketika masa sewa selesai atau motornya dijual ke pemilik berikutnya.</li>
+                </ol>
+                <p class="vf-info-swap">Stasiun swap tersedia di banyak kantor Pos Indonesia.</p>
+              </div>
+              <div class="cf-cta">
+                <a class="btn btn-cyan" id="cf-wa" href="https://wa.me/6282225752556" target="_blank" rel="noopener noreferrer">Tanya WA</a>
+              <a class="btn btn-gold" id="cf-sim" href="https://wa.me/6282225752556?text=Halo%20HF%20Autobike%2C%20saya%20ingin%20tanya%20harga%20motor%20listrik." role="button" aria-haspopup="dialog">Tanya Harga</a>
+                <button type="button" class="cf-video-btn" id="cf-video" hidden>▶ Tonton Video</button>
+                <button type="button" class="btn btn-gold bs-trigger cf-sales" data-branch-sales="purworejo" data-branch-source="katalog_detail" aria-haspopup="dialog">Sales Purworejo</button>
+                <button type="button" class="btn btn-gold bs-trigger cf-sales" data-branch-sales="kebumen" data-branch-source="katalog_detail" aria-haspopup="dialog">Sales Kebumen</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <article class="hud indent vinfast-available" id="vinfast">
+          <div class="vf-photos" aria-label="Foto produk VinFast">
+            <figure><picture><source type="image/webp" srcset="assets/img/katalog/evo-white.webp"><img src="assets/img/katalog/evo-white.jpg" alt="VinFast EVO warna putih, motor listrik VinFast tersedia di HF Autobike Purworejo &amp; Kebumen" width="720" height="960" loading="lazy" decoding="async"></picture><figcaption>EVO</figcaption></figure>
+            <figure><picture><source type="image/webp" srcset="assets/img/katalog/feliz-white.webp"><img src="assets/img/katalog/feliz-white.jpg" alt="VinFast Feliz II warna putih, motor listrik VinFast tersedia di HF Autobike Purworejo &amp; Kebumen" width="720" height="960" loading="lazy" decoding="async"></picture><figcaption>Feliz II</figcaption></figure>
+            <figure><picture><source type="image/webp" srcset="assets/img/katalog/viper-white.webp"><img src="assets/img/katalog/viper-white.jpg" alt="VinFast Viper warna putih, motor listrik VinFast tersedia di HF Autobike Purworejo &amp; Kebumen" width="720" height="960" loading="lazy" decoding="async"></picture><figcaption>Viper</figcaption></figure>
+          </div>
+          <div>
+            <p class="mod-k">VINFAST</p>
+            <h3>TERSEDIA DI HF AUTOBIKE</h3>
+            <p>VinFast EVO, Feliz II, dan Viper tersedia di HF Autobike Purworejo &amp; Kebumen. Stasiun swap tersedia di banyak kantor Pos Indonesia.</p>
+            <aside class="hud vf-info vf-info-inline" aria-labelledby="vf-info-title">
+            <p class="mod-k">KETERANGAN KHUSUS VINFAST</p>
+            <h3 id="vf-info-title">VinFast tersedia di HF Autobike</h3>
+            <ol class="vf-info-list">
+              <li>Fasilitas swap (tukar) baterai berlaku untuk pilihan sewa baterai, cukup Rp144 ribu per bulan sudah dapat 2 baterai.</li>
+              <li>Saat mulai sewa ada deposit baterai Rp600 ribu, dan uangnya kembali utuh ketika masa sewa selesai atau motornya dijual ke pemilik berikutnya.</li>
+            </ol>
+            <p class="vf-info-swap">Stasiun swap tersedia di banyak kantor Pos Indonesia.</p>
+          </aside>
+            <a class="btn btn-gold" href="https://wa.me/6282225752556?text=Halo%20HF%20Autobike%2C%20saya%20ingin%20bertanya%20tentang%20VinFast.">Tanya VinFast via WA</a>
+          </div>
+        </article>
       </div>
     </section>
+
 
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 02</span><b>// PROMO</b></p>
+      <p class="hud-div-label"><b>PROMO</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -371,8 +456,8 @@
               <p class="mod-k">PROMO DP NOL</p>
               <h3>ALVA N3 Next Gen · DP Nol</h3>
             </figcaption>
-            <button type="button" class="brosur-zoom promo-photo" data-full="assets/img/n3-putih.jpg" data-title="ALVA N3 Next Gen · DP Nol" aria-label="Perbesar foto ALVA N3 Next Gen promo DP Nol">
-                <img src="assets/img/n3-putih.jpg" width="1200" height="1200" alt="ALVA N3 Next Gen warna putih, promo DP Nol HF Autobike" loading="lazy" decoding="async">
+            <button type="button" class="brosur-zoom promo-photo" data-full="assets/img/n3-putih.webp" data-title="ALVA N3 Next Gen · DP Nol" aria-label="Perbesar foto ALVA N3 Next Gen promo DP Nol">
+                <picture><source type="image/webp" srcset="assets/img/n3-putih.webp"><img src="assets/img/n3-putih.jpg" width="1200" height="1200" alt="ALVA N3 Next Gen warna putih, promo DP Nol HF Autobike" loading="lazy" decoding="async"></picture>
                 <span class="promo-photo-badge">DP Nol</span>
               </button>
             <p class="seo-lead"><strong>DP Nol</strong> · HF Autobike Purworejo &amp; Kebumen. Syarat &amp; ketentuan berlaku.</p>
@@ -402,7 +487,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></svg>Kredivo &amp; Shopee PayLater</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l-2 6h5l-7 10 2-7H8l6-9z"/></svg>Modifikasi Baterai</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="14" height="9" rx="1.5"/><path d="M18 11h2v3h-2M7 11v3M10 11v3"/></svg>Penyedia Baterai Lithium</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>Buka Sen–Sab 08.30–16.30 WIB · Minggu/Libur 10.00–15.00 WIB</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>Buka Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB</li>
         </ul>
       </div>
     </section>
@@ -410,15 +495,15 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 03</span><b>// TELEMETRI</b></p>
+      <p class="hud-div-label"><b>KEUNGGULAN</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
 
     <section class="section" id="telemetri" aria-labelledby="telemetri-title">
       <div class="wrap">
-        <p class="eyebrow">SYSTEM READOUT</p>
-        <h2 id="telemetri-title">Telemetri</h2>
+        <p class="eyebrow">KEUNGGULAN HF AUTOBIKE</p>
+        <h2 id="telemetri-title">Keunggulan HF Autobike</h2>
         <div class="telemetry">
           <article class="hud module">
             <p class="mod-k">01 / BIAYA</p>
@@ -442,108 +527,14 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 04</span><b>// KATALOG UNIT</b></p>
-      <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
-      <span class="hud-div-br hud-div-br-r"></span>
-    </div>
-
-    <section class="section" id="katalog" aria-labelledby="katalog-title">
-      <div class="wrap">
-        <p class="eyebrow">UNIT SELECT</p>
-        <h2 id="katalog-title">Katalog Motor Listrik</h2>
-        <p class="section-lead">13 tipe motor listrik ALVA, Yadea, Polytron, dan VinFast. Carousel berganti model secara otomatis. Ketuk gambar motor atau tombol Pause untuk berhenti dan memilih warna, lalu tanyakan harga dan simulasi cicilan lewat WhatsApp.</p>
-
-        <div class="gal-tabs" role="tablist" aria-label="Filter merek katalog">
-          <button type="button" class="gal-tab is-on" role="tab" id="gal-tab-semua" aria-selected="true" aria-controls="gal-panel" data-gal="semua">Semua Unit</button>
-          <button type="button" class="gal-tab" role="tab" id="gal-tab-alva" aria-selected="false" aria-controls="gal-panel" data-gal="alva">ALVA</button>
-          <button type="button" class="gal-tab" role="tab" id="gal-tab-yadea" aria-selected="false" aria-controls="gal-panel" data-gal="yadea">Yadea</button>
-          <button type="button" class="gal-tab" role="tab" id="gal-tab-polytron" aria-selected="false" aria-controls="gal-panel" data-gal="polytron">Polytron</button>
-          <button type="button" class="gal-tab" role="tab" id="gal-tab-vinfast" aria-selected="false" aria-controls="gal-panel" data-gal="vinfast">VinFast</button>
-        </div>
-
-        <div id="gal-panel" role="tabpanel" aria-labelledby="gal-tab-semua">
-          <div class="cf" id="coverflow">
-            <div class="cf-ambient" aria-hidden="true">
-              <div class="cf-amb" id="cf-amb-a"></div>
-              <div class="cf-amb" id="cf-amb-b"></div>
-            </div>
-            <div class="cf-stage" id="cf-stage" aria-roledescription="carousel" aria-label="Unit motor per merek"></div>
-            <div class="cf-controls">
-              <button type="button" class="cf-btn" id="cf-prev" aria-label="Unit sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <button type="button" class="cf-btn cf-toggle" id="cf-toggle" aria-pressed="false"><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span id="cf-toggle-label">Pause</span></button>
-              <button type="button" class="cf-btn" id="cf-next" aria-label="Unit berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-            <div class="cf-dots" id="cf-dots" role="tablist" aria-label="Pilih unit"></div>
-
-            <article class="hud cf-detail" id="cf-detail" aria-live="polite">
-              <div class="cf-detail-head">
-                <span class="cf-brand" id="cf-brand">ALVA</span>
-                <span class="cf-status" id="cf-status">READY STOCK</span>
-              </div>
-              <h3 id="cf-name">ALVA N3 Next Gen</h3>
-              <p class="cf-price"><span id="cf-price-label">Purworejo &amp; Kebumen</span><strong id="cf-otr">Harga: hubungi sales</strong></p>
-              <div class="cf-colors" id="cf-colors" hidden>
-                <p class="color-now">Warna: <strong id="cf-color-label"></strong></p>
-                <p class="cf-color-hint" id="cf-color-hint">Ketuk motor atau Pause untuk pilih warna</p>
-                <div class="swatches" id="cf-swatches" role="group" aria-label="Pilihan warna" aria-describedby="cf-color-hint"></div>
-              </div>
-              <div class="spec-badges cf-specs" id="cf-specs"></div>
-              <div class="cf-note vf-info vf-info-inline" id="cf-note" hidden>
-                <p class="mod-k">KETERANGAN KHUSUS VINFAST</p>
-                <ol class="vf-info-list">
-                  <li>Fasilitas swap (tukar) baterai berlaku untuk pilihan sewa baterai, cukup Rp144 ribu per bulan sudah dapat 2 baterai.</li>
-                  <li>Saat mulai sewa ada deposit baterai Rp600 ribu, dan uangnya kembali utuh ketika masa sewa selesai atau motornya dijual ke pemilik berikutnya.</li>
-                </ol>
-                <p class="vf-info-swap">Stasiun swap tersedia di banyak kantor Pos Indonesia.</p>
-              </div>
-              <div class="cf-cta">
-                <a class="btn btn-cyan" id="cf-wa" href="https://wa.me/6282225752556" target="_blank" rel="noopener noreferrer">Tanya WA</a>
-              <a class="btn btn-gold" id="cf-sim" href="https://wa.me/6282225752556?text=Halo%20HF%20Autobike%2C%20saya%20ingin%20tanya%20harga%20motor%20listrik." role="button" aria-haspopup="dialog">Tanya Harga</a>
-                <button type="button" class="cf-video-btn" id="cf-video" hidden>▶ Tonton Video</button>
-                <button type="button" class="btn btn-gold bs-trigger cf-sales" data-branch-sales="purworejo" data-branch-source="katalog_detail" aria-haspopup="dialog">Sales Purworejo</button>
-                <button type="button" class="btn btn-gold bs-trigger cf-sales" data-branch-sales="kebumen" data-branch-source="katalog_detail" aria-haspopup="dialog">Sales Kebumen</button>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <article class="hud indent vinfast-available" id="vinfast">
-          <div class="vf-photos" aria-label="Foto produk VinFast">
-            <figure><img src="assets/img/katalog/evo-white.jpg" alt="VinFast EVO warna putih, motor listrik VinFast tersedia di HF Autobike Purworejo &amp; Kebumen" width="720" height="960" loading="lazy" decoding="async"><figcaption>EVO</figcaption></figure>
-            <figure><img src="assets/img/katalog/feliz-white.jpg" alt="VinFast Feliz II warna putih, motor listrik VinFast tersedia di HF Autobike Purworejo &amp; Kebumen" width="720" height="960" loading="lazy" decoding="async"><figcaption>Feliz II</figcaption></figure>
-            <figure><img src="assets/img/katalog/viper-white.jpg" alt="VinFast Viper warna putih, motor listrik VinFast tersedia di HF Autobike Purworejo &amp; Kebumen" width="720" height="960" loading="lazy" decoding="async"><figcaption>Viper</figcaption></figure>
-          </div>
-          <div>
-            <p class="mod-k">VINFAST</p>
-            <h3>TERSEDIA DI HF AUTOBIKE</h3>
-            <p>VinFast EVO, Feliz II, dan Viper tersedia di HF Autobike Purworejo &amp; Kebumen. Stasiun swap tersedia di banyak kantor Pos Indonesia.</p>
-            <aside class="hud vf-info vf-info-inline" aria-labelledby="vf-info-title">
-            <p class="mod-k">KETERANGAN KHUSUS VINFAST</p>
-            <h3 id="vf-info-title">VinFast tersedia di HF Autobike</h3>
-            <ol class="vf-info-list">
-              <li>Fasilitas swap (tukar) baterai berlaku untuk pilihan sewa baterai, cukup Rp144 ribu per bulan sudah dapat 2 baterai.</li>
-              <li>Saat mulai sewa ada deposit baterai Rp600 ribu, dan uangnya kembali utuh ketika masa sewa selesai atau motornya dijual ke pemilik berikutnya.</li>
-            </ol>
-            <p class="vf-info-swap">Stasiun swap tersedia di banyak kantor Pos Indonesia.</p>
-          </aside>
-            <a class="btn btn-gold" href="https://wa.me/6282225752556?text=Halo%20HF%20Autobike%2C%20saya%20ingin%20bertanya%20tentang%20VinFast.">Tanya VinFast via WA</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-
-    <div class="hud-div wrap" aria-hidden="true">
-      <span class="hud-div-br hud-div-br-l"></span>
-      <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 05</span><b>// VIDEO PRODUK</b></p>
+      <p class="hud-div-label"><b>VIDEO PRODUK</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
 
     <section class="section" id="video-produk" aria-labelledby="video-produk-title">
       <div class="wrap">
-        <p class="eyebrow">PRODUCT REELS</p>
+        <p class="eyebrow">VIDEO PRODUK</p>
         <h2 id="video-produk-title">Galeri Video Produk</h2>
         <p class="section-lead">Geser ke samping untuk menonton video ALVA N3 dan Yadea GT80. Ketuk putar pada video yang ingin dilihat.</p>
 
@@ -563,11 +554,11 @@
 
           <article class="vg-card" data-model="alva-n3">
             <div class="vg-media">
-              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-alva-n3-warna-poster.jpg?v=20261228b" width="540" height="960" aria-label="Video pilihan warna studio ALVA N3 Next Gen">
-                <source src="assets/video/galeri-alva-n3-warna-dpnol.mp4?v=20270101" type="video/mp4">
+              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-alva-n3-warna-poster.webp?v=20270102" width="540" height="960" aria-label="Video pilihan warna studio ALVA N3 Next Gen">
+                <source src="assets/video/galeri-alva-n3-warna-dpnol.mp4?v=20270102" type="video/mp4">
               </video>
               <!-- Sampul cadangan: sebagian browser HP menampilkan frame awal video (Moon Light Silver, ada bercak putih) dan mengabaikan poster. -->
-              <img class="vg-cover" src="assets/video/galeri-alva-n3-warna-poster.jpg?v=20261228b" alt="" aria-hidden="true" width="540" height="960" decoding="async">
+              <picture><source type="image/webp" srcset="assets/video/galeri-alva-n3-warna-poster.webp?v=20270102"><img class="vg-cover" src="assets/video/galeri-alva-n3-warna-poster.jpg?v=20270102" alt="" aria-hidden="true" width="540" height="960" decoding="async" loading="lazy"></picture>
             </div>
             <div class="vg-body">
               <span class="vg-badge">ALVA N3</span>
@@ -582,7 +573,7 @@
 
           <article class="vg-card" data-model="yadea-gt80">
             <div class="vg-media">
-              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-yadea-gt80-warna-poster.jpg" width="540" height="960" aria-label="Video showcase detail dan warna studio Yadea GT80">
+              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-yadea-gt80-warna-poster.webp" width="540" height="960" aria-label="Video showcase detail dan warna studio Yadea GT80">
                 <source src="assets/video/galeri-yadea-gt80-warna.mp4" type="video/mp4">
               </video>
             </div>
@@ -599,7 +590,7 @@
 
           <article class="vg-card" data-model="yadea-gt80">
             <div class="vg-media">
-              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-yadea-gt80-trailer-poster.jpg" width="540" height="960" aria-label="Video mini trailer modern Yadea GT80">
+              <video class="gallery-video" controls playsinline preload="metadata" poster="assets/video/galeri-yadea-gt80-trailer-poster.webp" width="540" height="960" aria-label="Video mini trailer modern Yadea GT80">
                 <source src="assets/video/galeri-yadea-gt80-trailer.mp4" type="video/mp4">
               </video>
             </div>
@@ -621,7 +612,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 06</span><b>// SIMULASI KREDIT</b></p>
+      <p class="hud-div-label"><b>TANYA HARGA</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -641,14 +632,14 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 07</span><b>// HEMAT BIAYA</b></p>
+      <p class="hud-div-label"><b>HEMAT BIAYA</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
 
     <section class="section" id="hemat" aria-labelledby="hemat-title">
       <div class="wrap">
-        <p class="eyebrow">TELEMETRY COMPARE</p>
+        <p class="eyebrow">PERBANDINGAN BIAYA</p>
         <h2 id="hemat-title">Motor Bensin vs Motor Listrik</h2>
         <p class="section-lead">Perbandingan pengeluaran dalam 14.000 km, sekitar 1 tahun.</p>
         <div class="compare">
@@ -698,7 +689,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 08</span><b>// SHOWROOM</b></p>
+      <p class="hud-div-label"><b>SHOWROOM</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -709,7 +700,7 @@
         <h2 id="cabang-title">Cabang</h2>
         <div class="branches">
           <article class="hud branch">
-            <img src="assets/img/showroom-purworejo.jpg" alt="Showroom HF Autobike Purworejo, dealer motor listrik Purworejo di Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse" width="1400" height="1054">
+            <picture><source type="image/webp" srcset="assets/img/showroom-purworejo-900.webp 900w, assets/img/showroom-purworejo.webp 1400w" sizes="(max-width: 760px) 92vw, 600px"><img src="assets/img/showroom-purworejo.jpg" alt="Showroom HF Autobike Purworejo, dealer motor listrik Purworejo di Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse" width="1400" height="1054" loading="lazy" decoding="async"></picture>
             <div class="branch-body">
               <p class="mod-k">PURWOREJO</p>
               <h3>HF Autobike Purworejo</h3>
@@ -721,7 +712,7 @@
             </div>
           </article>
           <article class="hud branch">
-            <img src="assets/img/showroom-kebumen.jpg" alt="Showroom HF Autobike Kebumen, dealer motor listrik Kebumen di Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen" width="1400" height="1054">
+            <picture><source type="image/webp" srcset="assets/img/showroom-kebumen-900.webp 900w, assets/img/showroom-kebumen.webp 1400w" sizes="(max-width: 760px) 92vw, 600px"><img src="assets/img/showroom-kebumen.jpg" alt="Showroom HF Autobike Kebumen, dealer motor listrik Kebumen di Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen" width="1400" height="1054" loading="lazy" decoding="async"></picture>
             <div class="branch-body">
               <p class="mod-k">KEBUMEN</p>
               <h3>HF Autobike Kebumen</h3>
@@ -739,7 +730,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 09</span><b>// TESTIMONI</b></p>
+      <p class="hud-div-label"><b>TESTIMONI</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -753,7 +744,7 @@
         <div class="testi-proofs">
           <figure class="hud testi-feature">
             <div class="testi-photo">
-              <img src="assets/img/testimoni-febry-pituruh.jpg" alt="Testimoni pembeli motor listrik HF Autobike Febry S. asal Pituruh Purworejo" width="720" height="666" loading="lazy" decoding="async">
+              <picture><source type="image/webp" srcset="assets/img/testimoni-febry-pituruh.webp"><img src="assets/img/testimoni-febry-pituruh.jpg" alt="Testimoni pembeli motor listrik HF Autobike Febry S. asal Pituruh Purworejo" width="720" height="666" loading="lazy" decoding="async"></picture>
             </div>
             <figcaption class="testi-body">
               <div class="testi-meta">
@@ -767,8 +758,8 @@
           </figure>
 
           <figure class="hud testi-feature testi-proof">
-            <button type="button" class="testi-photo img-zoom" data-full="assets/img/bukti-layanan-jemput-kebumen.jpg" data-title="Bukti Layanan: Jemput &amp; Motor Pengganti" aria-label="Perbesar foto bukti layanan jemput dan motor pengganti HF Autobike">
-              <img src="assets/img/bukti-layanan-jemput-kebumen.jpg" alt="Bukti layanan HF Autobike Kebumen: peta rute penjemputan konsumen yang terkendala di jalur pegunungan dan chat tim sales yang mengantar motor pengganti" width="898" height="1598" loading="lazy" decoding="async">
+            <button type="button" class="testi-photo img-zoom" data-full="assets/img/bukti-layanan-jemput-kebumen.webp" data-title="Bukti Layanan: Jemput &amp; Motor Pengganti" aria-label="Perbesar foto bukti layanan jemput dan motor pengganti HF Autobike">
+              <picture><source type="image/webp" srcset="assets/img/bukti-layanan-jemput-kebumen.webp"><img src="assets/img/bukti-layanan-jemput-kebumen.jpg" alt="Bukti layanan HF Autobike Kebumen: peta rute penjemputan konsumen yang terkendala di jalur pegunungan dan chat tim sales yang mengantar motor pengganti" width="898" height="1598" loading="lazy" decoding="async"></picture>
               <span class="brosur-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20M11 8.5v5M8.5 11h5"/></svg>Ketuk untuk perbesar</span>
             </button>
             <figcaption class="testi-body">
@@ -817,11 +808,35 @@
         </div>
       </div>
     </section>
+    <div class="hud-div wrap" aria-hidden="true">
+      <span class="hud-div-br hud-div-br-l"></span>
+      <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
+      <p class="hud-div-label"><b>KABAR TERKINI</b></p>
+      <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
+      <span class="hud-div-br hud-div-br-r"></span>
+    </div>
+
+    <section class="section news-section" id="berita" aria-labelledby="berita-title">
+      <div class="wrap">
+        <div class="news-head">
+          <div>
+            <p class="eyebrow">BERITA MOTOR LISTRIK &amp; BBM</p>
+            <h2 id="berita-title">Kabar Terkini Motor Listrik &amp; BBM</h2>
+          </div>
+          <p class="news-updated" id="news-updated">Diperbarui: 29 Des 2026</p>
+        </div>
+        <p class="section-lead">Ringkasan berita terbaru dari media nasional. Ketuk "Baca selengkapnya" untuk membuka artikel aslinya.</p>
+        <div class="news-track" id="news-track" tabindex="0" aria-label="Kartu berita, geser ke samping"></div>
+        <p class="news-hint">Geser kartu ke samping untuk melihat berita lainnya.</p>
+        <p class="news-cta"><a href="#katalog">Hemat dari kenaikan BBM? Cek katalog motor listrik kami <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+
 
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 10</span><b>// FAQ LOKAL</b></p>
+      <p class="hud-div-label"><b>FAQ LOKAL</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -854,7 +869,7 @@
           </details>
           <details class="hud faq-item">
             <summary><span class="faq-no">06</span><span class="faq-q">Di mana lokasi showroom HF Autobike Purworejo &amp; Kebumen, dan jam bukanya?</span><span class="faq-ico" aria-hidden="true"></span></summary>
-            <div class="faq-a"><p><strong>HF Autobike Purworejo:</strong> Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse<br><strong>HF Autobike Kebumen:</strong> Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen<br><strong>Jam operasional:</strong> Senin–Sabtu 08.30 – 16.30 WIB, Minggu &amp; Hari Libur 10.00 – 15.00 WIB | <strong>WA:</strong> <a href="https://wa.me/6282225752556">0822-2575-2556</a></p></div>
+            <div class="faq-a"><p><strong>HF Autobike Purworejo:</strong> Jl. K.H. Ahmad Dahlan No. 49, Perempatan Mickey Mouse<br><strong>HF Autobike Kebumen:</strong> Jl. Tentara Pelajar No. 50, selatan Samsat Kebumen<br><strong>Jam operasional:</strong> Senin–Sabtu 08.30–16.30 WIB, Minggu dan hari libur 10.00–15.00 WIB | <strong>WA:</strong> <a href="https://wa.me/6282225752556">0822-2575-2556</a></p></div>
           </details>
           <details class="hud faq-item">
             <summary><span class="faq-no">07</span><span class="faq-q">Apakah motor listrik aman dipakai saat hujan dan jalanan menanjak?</span><span class="faq-ico" aria-hidden="true"></span></summary>
@@ -869,7 +884,7 @@
     <div class="hud-div wrap" aria-hidden="true">
       <span class="hud-div-br hud-div-br-l"></span>
       <svg class="hud-div-line hud-div-l" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M0 10 H268 L292 30 H400"/><path class="ln-g" d="M0 16 H262 L286 36 H400"/><path class="tk" d="M24 10 V16 M44 10 V16 M64 10 V16 M318 30 V36 M338 30 V36 M358 30 V36 M378 30 V36"/></svg>
-      <p class="hud-div-label"><span>SEC 11</span><b>// KONTAK</b></p>
+      <p class="hud-div-label"><b>KONTAK</b></p>
       <svg class="hud-div-line hud-div-r" viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false"><path class="ln-c" d="M400 10 H132 L108 30 H0"/><path class="ln-g" d="M400 16 H138 L114 36 H0"/><path class="tk" d="M376 10 V16 M356 10 V16 M336 10 V16 M82 30 V36 M62 30 V36 M42 30 V36 M22 30 V36"/></svg>
       <span class="hud-div-br hud-div-br-r"></span>
     </div>
@@ -877,7 +892,7 @@
     <section class="section" id="kontak" aria-labelledby="kontak-title">
       <div class="wrap">
         <div class="contact">
-          <p class="eyebrow">COMMS</p>
+          <p class="eyebrow">HUBUNGI KAMI</p>
           <h2 id="kontak-title">Kontak</h2>
           <p class="section-lead">Pilih cabang terdekat untuk konsultasi langsung dengan tim sales kami, atau ikuti kanal resmi HF Autobike.</p>
           <div class="contact-branch">
@@ -890,7 +905,7 @@
         </div>
 
         <div class="hud social" id="sosial">
-          <p class="mod-k">OFFICIAL CHANNEL</p>
+          <p class="mod-k">KANAL RESMI</p>
           <h3>Ikuti Sosial Media Resmi HF Autobike</h3>
           <div class="social-grid">
             <a href="https://www.facebook.com/61591651851230" target="_blank" rel="noopener noreferrer">
@@ -921,7 +936,7 @@
 
   <footer class="foot">
     <div class="wrap">
-      <a class="foot-logo" href="#beranda" aria-label="HF Autobike – Beranda"><img src="assets/img/logo-hf-autobike.png" alt="Logo HF Autobike" class="foot-logo-img" width="940" height="517" loading="lazy" decoding="async"></a>
+      <a class="foot-logo" href="#beranda" aria-label="HF Autobike – Beranda"><picture><source type="image/webp" srcset="assets/img/logo-hf-autobike.webp"><img src="assets/img/logo-hf-autobike.png" alt="Logo HF Autobike" class="foot-logo-img" width="940" height="517" loading="lazy" decoding="async"></picture></a>
       <p>HF AUTOBIKE · Purworejo dan Kebumen</p>
       <nav class="foot-seo" aria-label="Halaman Kota &amp; Merek">
         <p>HALAMAN KOTA &amp; MEREK</p>
@@ -940,7 +955,7 @@
         <a href="https://www.tiktok.com/@rian.friends.moto" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a href="https://t.me/hfmotorlistrikpremium" target="_blank" rel="noopener noreferrer">Telegram</a>
       </p>
-      <p>© 2026 HF Autobike</p>
+      <p>© 2027 HF Autobike · PT. HBB Prima Utama</p>
     </div>
   </footer>
 
@@ -951,17 +966,17 @@
       <button type="button" class="lb-close" id="lb-close" aria-label="Tutup">✕</button>
     </div>
     <div class="lb-stage" id="lb-stage">
-      <img id="lb-img" src="assets/img/n3-putih.jpg" alt="">
+      <img id="lb-img" src="assets/img/n3-putih.webp" alt="" decoding="async">
     </div>
     <p class="lb-tip">Cubit untuk zoom, atau ketuk tombol Perbesar. Geser untuk melihat detail.</p>
   </div>
 
-  <script src="js/site.js?v=20270101"></script>
-  <script src="js/effects.js?v=20270101" defer></script>
-  <script src="js/pricelist.js?v=20270101"></script>
-  <script src="js/katalog.js?v=20270101"></script>
-  <script src="js/branch-sales.js?v=20270101"></script>
-  <script src="js/video-gallery.js?v=20270101"></script>
-  <script src="js/berita.js?v=20270101"></script>
+  <script src="js/site.js?v=20270102"></script>
+  <script src="js/effects.js?v=20270102" defer></script>
+  <script src="js/pricelist.js?v=20270102"></script>
+  <script src="js/katalog.js?v=20270102"></script>
+  <script src="js/branch-sales.js?v=20270102"></script>
+  <script src="js/video-gallery.js?v=20270102"></script>
+  <script src="js/berita.js?v=20270102"></script>
 </body>
 </html>

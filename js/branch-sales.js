@@ -195,7 +195,7 @@
         '<span class="bs-corner bs-corner-bl" aria-hidden="true"></span>' +
         '<span class="bs-corner bs-corner-br" aria-hidden="true"></span>' +
         '<button type="button" class="bs-close" aria-label="Tutup pilihan sales">&#10005;</button>' +
-        '<p class="bs-kicker">HF AUTOBIKE // SALES CABANG</p>' +
+        '<p class="bs-kicker">HF AUTOBIKE · SALES CABANG</p>' +
         '<h2 class="bs-title" id="bs-title">Pilih Sales Cabang</h2>' +
         '<p class="bs-sub">Pilih salah satu tim sales untuk chat langsung via WhatsApp.</p>' +
         '<div class="bs-tabs" role="tablist" aria-label="Pilih cabang">' +

@@ -3041,3 +3041,15 @@ body.menu-open .fx-top, body.lb-open .fx-top, body.bs-open .fx-top { opacity: 0;
 .price-contact p { margin: 0; }
 .price-contact .price-contact-title { font-size: 1.05rem; font-weight: 600; line-height: 1.5; color: #eef3fa; }
 .cf-price strong, .seo-otr strong { overflow-wrap: anywhere; }
+
+/* MT-33 audit fixes */
+picture { display: contents; }
+.btn-wa {
+  background: linear-gradient(180deg, #2ee06f, #1faa52);
+  color: #04150a;
+  border-color: #2ee06f;
+  box-shadow: 0 0 18px rgba(37, 211, 102, 0.35);
+  font-weight: 700;
+}
+.btn-wa:hover, .btn-wa:focus-visible { filter: brightness(1.06); }
+.hero .tagline { text-transform: none; }
