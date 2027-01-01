@@ -1,4 +1,9 @@
 (function () {
+  /* Sakelar utama tampilan harga di beranda.
+     Ubah ke true untuk menampilkan lagi harga katalog, pricelist, dan simulator.
+     Halaman merek dan kota bersifat statis: pulihkan isinya dari riwayat Git bila diperlukan. */
+  var SHOW_PRICES = false;
+  window.SHOW_PRICES = SHOW_PRICES;
   var MODELS = [
     {brand:"polytron",name:"POLYTRON FOX 200",otr:13600000,plans:[{dp:3000000,pay:{11:1433000,17:1028000,23:828000,29:705000,35:625000}},{dp:3250000,pay:{11:1406000,17:1009000,23:813000,29:693000,35:615000}},{dp:3500000,pay:{11:1373000,17:984000,23:792000,29:675000,35:599000}},{dp:3750000,pay:{11:1346000,17:965000,23:777000,29:663000,35:589000}}]},
     {brand:"polytron",name:"POLYTRON FOX 500",otr:42400000,plans:[{dp:7750000,pay:{11:4057000,17:2849000,23:2281000,29:1905000,35:1723000}},{dp:8000000,pay:{11:4002000,17:2811000,23:2251000,29:1880000,35:1700000}},{dp:8250000,pay:{11:3947000,17:2773000,23:2220000,29:1854000,35:1677000}},{dp:8500000,pay:{11:3892000,17:2734000,23:2189000,29:1829000,35:1654000}}]},
@@ -14,6 +19,52 @@
     {brand:"vinfast",name:"VINFAST FELIZ II",otr:20845000},
     {brand:"vinfast",name:"VINFAST VIPER",otr:24445000}
   ];
+
+  if (!SHOW_PRICES) {
+    return;
+  }
+
+  var priceSection = document.getElementById("pricelist");
+  if (priceSection && priceSection.querySelector(".price-contact")) {
+    var priceWrap = priceSection.querySelector(".wrap");
+    priceWrap.innerHTML = "<p class=\"eyebrow\">OTR PURWOREJO &amp; KEBUMEN</p>\n<h2 id=\"pricelist-title\">Pricelist &amp; Simulasi</h2>\n<p class=\"section-lead\">Harga OTR Purworejo &amp; Kebumen. Promo ALVA N3 memakai DP Nol.</p>\n<div class=\"hud sim\" id=\"simulasi\">\n<p class=\"mod-k\">SIMULASI KREDIT HUD</p>\n<div class=\"sim-controls\">\n<label>Model\n<select id=\"sim-model\"></select>\n</label>\n<label id=\"sim-dp-wrap\">DP Bayar\n<select id=\"sim-dp\"></select>\n</label>\n<label id=\"sim-tenor-wrap\">Tenor\n<select id=\"sim-tenor\">\n<option value=\"11\">11x</option>\n<option value=\"17\">17x</option>\n<option value=\"23\">23x</option>\n<option value=\"29\">29x</option>\n<option value=\"35\" selected>35x</option>\n</select>\n</label>\n</div>\n<div class=\"sim-readout\" aria-live=\"polite\">\n<div><span>OTR</span><strong id=\"sim-otr\">—</strong></div>\n<div><span>DP Bayar</span><strong id=\"sim-dp-out\">—</strong></div>\n<div><span>Angsuran/bulan</span><strong id=\"sim-pay\">—</strong></div>\n</div>\n<p class=\"sim-note\" id=\"sim-note\" hidden>VinFast tersedia di HF Autobike. Untuk info pembayaran VinFast, hubungi tim sales kami lewat WhatsApp.</p>\n<a class=\"btn btn-cyan\" id=\"sim-wa\" href=\"https://wa.me/6282225752556\">Tanya Simulasi Ini via WA</a>\n</div>\n<div class=\"tabs\" role=\"tablist\" aria-label=\"Filter merek\">\n<button type=\"button\" class=\"tab is-on\" role=\"tab\" aria-selected=\"true\" data-filter=\"semua\">Semua</button>\n<button type=\"button\" class=\"tab\" role=\"tab\" aria-selected=\"false\" data-filter=\"alva\">ALVA</button>\n<button type=\"button\" class=\"tab\" role=\"tab\" aria-selected=\"false\" data-filter=\"yadea\">Yadea</button>\n<button type=\"button\" class=\"tab\" role=\"tab\" aria-selected=\"false\" data-filter=\"vinfast\">VinFast</button>\n<button type=\"button\" class=\"tab\" role=\"tab\" aria-selected=\"false\" data-filter=\"polytron\">Polytron</button>\n</div>\n<div class=\"hud table-scroll\">\n<table class=\"price-table\">\n<caption>Pricelist kredit Purworejo &amp; Kebumen</caption>\n<thead>\n<tr>\n<th scope=\"col\">Model</th>\n<th scope=\"col\">OTR</th>\n<th scope=\"col\">DP Bayar</th>\n<th scope=\"col\">11x</th>\n<th scope=\"col\">17x</th>\n<th scope=\"col\">23x</th>\n<th scope=\"col\">29x</th>\n<th scope=\"col\">35x</th>\n</tr>\n</thead>\n<tbody id=\"price-body\"></tbody>\n</table>\n</div>";
+    var tenors = [11, 17, 23, 29, 35];
+    function formatRp(n) { return "Rp " + Number(n).toLocaleString("id-ID"); }
+    var html = "";
+    MODELS.forEach(function (model) {
+      if (!model.plans) {
+        html += '<tr data-brand="' + model.brand + '"><th scope="row">' + model.name + '</th><td class="otr">' + formatRp(model.otr) + '</td><td colspan="6">Tersedia di HF Autobike · Info pembayaran hubungi sales</td></tr>';
+        return;
+      }
+      model.plans.forEach(function (plan, i) {
+        html += '<tr data-brand="' + model.brand + '">';
+        if (i === 0) {
+          html += '<th scope="rowgroup" rowspan="' + model.plans.length + '">' + model.name + '</th><td rowspan="' + model.plans.length + '" class="otr">' + formatRp(model.otr) + '</td>';
+        }
+        html += '<td>' + formatRp(plan.dp) + '</td>';
+        tenors.forEach(function (t) { html += '<td>' + formatRp(plan.pay[t]) + '</td>'; });
+        html += '</tr>';
+      });
+    });
+    document.getElementById("price-body").innerHTML = html;
+    document.querySelectorAll('.menu a[href="#pricelist"]').forEach(function (a) { a.textContent = "Pricelist/Simulasi"; });
+    [["sim-model", "model"], ["sim-tenor", "tenor"], ["sim-dp", "dp"]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (!el) return;
+      el.addEventListener("change", function () {
+        if (typeof window.hfTrackEvent !== "function") return;
+        var ms = document.getElementById("sim-model");
+        var ts = document.getElementById("sim-tenor");
+        var chosen = MODELS[Number(ms.value)];
+        window.hfTrackEvent("simulator_interact", {
+          control: pair[1],
+          model_name: chosen ? chosen.name : "",
+          brand: chosen ? chosen.brand : "",
+          tenor: ts && ts.selectedIndex >= 0 ? ts.options[ts.selectedIndex].textContent : ""
+        });
+      });
+    });
+  }
 
   var WA = "https://wa.me/6282225752556";
   var modelSel = document.getElementById("sim-model");

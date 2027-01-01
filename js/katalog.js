@@ -1,5 +1,6 @@
 (function () {
   var WA = "https://wa.me/6282225752556";
+  var SHOW_PRICES = window.SHOW_PRICES === true;
   var IMG = "assets/img/katalog/";
 
   var MODELS = [
@@ -248,7 +249,9 @@
     elStatus.textContent = statusOf(m);
     elStatus.classList.toggle("is-indent", m.brand === "vinfast");
     elName.textContent = m.name;
-    elOtr.textContent = rp(m.otr);
+    elOtr.textContent = SHOW_PRICES ? rp(m.otr) : "Harga: hubungi sales";
+    var priceLabel = document.getElementById("cf-price-label");
+    if (priceLabel) priceLabel.textContent = SHOW_PRICES ? "OTR Purworejo & Kebumen" : "Purworejo & Kebumen";
     elSpecs.innerHTML =
       badge("speed", m.speed, "Top Speed") +
       badge("range", m.range, "Jarak Tempuh") +
@@ -263,7 +266,14 @@
       elWa.textContent = "Tanya WA";
       elWa.href = WA + "?text=" + encodeURIComponent("Halo HF Autobike, saya ingin bertanya tentang " + m.name + ".");
     }
-    elSim.textContent = "Simulasi Kredit";
+    elSim.textContent = SHOW_PRICES ? "Simulasi Kredit" : "Tanya Harga";
+    if (SHOW_PRICES) {
+      elSim.setAttribute("href", "#simulasi");
+      elSim.removeAttribute("role");
+      elSim.removeAttribute("aria-haspopup");
+    } else {
+      elSim.href = WA + "?text=" + encodeURIComponent("Halo HF Autobike, saya ingin tanya harga " + m.name + ".");
+    }
 
     var videoBtn = document.getElementById("cf-video");
     if (videoBtn) {
@@ -312,6 +322,13 @@
   }
 
   elSim.addEventListener("click", function (e) {
+    if (!SHOW_PRICES) {
+      if (window.hfBranchSales) {
+        e.preventDefault();
+        window.hfBranchSales.open("semua", "katalog_tanya_harga", elSim);
+      }
+      return;
+    }
     e.preventDefault();
     var m = list[active];
     var sel = document.getElementById("sim-model");
